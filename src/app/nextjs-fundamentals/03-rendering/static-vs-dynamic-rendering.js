@@ -12,7 +12,8 @@
 What triggers Dynamic Rendering automatically?
 - Reading `await cookies()`, `await headers()`, or `await searchParams`
 - Uncached `fetch()` / DB calls (when not wrapped in `"use cache"`)
-- `connection()` from `"next/server"` (or `export const dynamic = "force-dynamic"` without Cache Components)
+- `connection()` from `"next/server"` (in Next.js 16 Cache Components; legacy `export const dynamic = "force-dynamic"` is only used when `cacheComponents` is disabled).
+- Note: With `cacheComponents: true`, accessing `cookies()`/`headers()`/`searchParams` or `connection()` must be wrapped in `<Suspense>` so it doesn't block static shell prerendering!
 
 3. WHY DO WE NEED IT?
 Static pages serve in milliseconds from CDNs; dynamic pages ensure personalized

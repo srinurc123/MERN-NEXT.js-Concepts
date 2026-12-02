@@ -1,7 +1,7 @@
 # 03 — React.js Syllabus (`src/app/react-fundamentals/`)
 
 - **Root Documentation**: [README.md](../react-fundamentals/README.md) | [PROGRESS-CHECKLIST.md](../react-fundamentals/PROGRESS-CHECKLIST.md)
-- **Totals**: 8 Concept Modules (**41** `.jsx` concept files) + **11** Interview Preparation files (**53** interview items; **54** files total).
+- **Totals**: 8 Concept Modules (**43** `.jsx` concept files) + **11** Interview Preparation files (**61** interview items; **56** files total).
 
 ---
 
@@ -49,32 +49,34 @@
 - `use-callback.jsx` — Stabilizing callback references
 - `code-splitting-and-lazy-loading.jsx` — `React.lazy` & `<Suspense>`
 
-### `07-custom-hooks-and-patterns/` (6 files)
+### `07-custom-hooks-and-patterns/` (7 files)
 - `writing-custom-hooks.jsx` — Extracting reusable hook logic
 - `use-fetch-custom-hook.jsx` — Custom async fetch hook with cancellation
 - `prop-drilling-vs-context-vs-state-libs.jsx` — Choosing state architecture
 - `error-boundaries-basics.jsx` — Catching render errors cleanly
 - `redux-toolkit-basics.jsx` — Store, `createSlice`, `useSelector`, `useDispatch`, `createAsyncThunk` *(added in audit)*
 - `react-portals.jsx` — `createPortal` modals/tooltips & React-tree bubbling *(added in audit)*
+- `react-testing-and-a11y-basics.jsx` — RTL (`render`, `getByRole`, `userEvent`), accessibility & TS React props
 
-### `08-routing-and-real-world-react/` (5 files)
+### `08-routing-and-real-world-react/` (6 files)
 - `client-side-routing-basics.jsx` — History API & SPA routing concepts
 - `authentication-flow-in-react.jsx` — Protected routes, tokens, auth context
 - `optimistic-ui-and-pagination.jsx` — Optimistic updates & client pagination
 - `common-react-bugs-and-debugging.jsx` — Stale closures, infinite loops, mutations
 - `react-router-guide.jsx` — `BrowserRouter`, `Routes`, `Outlet`, `useParams`, `useNavigate`, `<Navigate>` *(added in audit)*
+- `react-19-hooks-and-actions.jsx` — `ref` as prop, `useActionState`, `useFormStatus`, `useOptimistic`
 
 ---
 
-## Interview Preparation (`INTERVIEW-PREPARATION/`, 11 files, 53 items)
-- `01-react-basics-and-jsx-questions.js` (4)
-- `02-props-state-and-rendering-questions.js` (4)
+## Interview Preparation (`INTERVIEW-PREPARATION/`, 11 files, 61 items)
+- `01-react-basics-and-jsx-questions.js` (6)
+- `02-props-state-and-rendering-questions.js` (5)
 - `03-hooks-useState-useEffect-questions.js` (5)
 - `04-hooks-useRef-useContext-useReducer-questions.js` (3)
 - `05-performance-memo-useMemo-useCallback-questions.js` (4)
 - `06-forms-events-and-data-fetching-questions.js` (4)
 - `07-custom-hooks-and-architecture-questions.js` (4)
 - `08-output-and-bug-finding-questions.jsx` (7 bugs)
-- `09-react-machine-coding-challenges.jsx` (8 live coding apps)
+- `09-react-machine-coding-challenges.jsx` (10 live coding apps)
 - `10-real-world-react-scenarios.js` (5)
-- `11-redux-router-portals-and-api-questions.js` (5) *(added in audit)*
+- `11-redux-router-portals-and-api-questions.js` (7)

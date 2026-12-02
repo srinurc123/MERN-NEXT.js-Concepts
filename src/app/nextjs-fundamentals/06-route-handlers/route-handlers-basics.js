@@ -75,6 +75,7 @@ Health checks, webhook listeners, OAuth callbacks, public JSON APIs.
 
 13. QUICK REVISION
 - Route Handlers live in `route.js` and export named HTTP methods (`GET`, `POST`, etc.).
+- Note: `GET` Route Handlers are **uncached/dynamic by default** in Next.js 15/16 (opt in with `"use cache"` if static caching is desired).
 - Return `NextResponse.json(...)` or `Response.json(...)`.
 - Never put `route.js` and `page.js` in the same folder.
 

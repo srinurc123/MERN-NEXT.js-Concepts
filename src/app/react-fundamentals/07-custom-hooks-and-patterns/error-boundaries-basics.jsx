@@ -64,10 +64,16 @@ function RiskyUserCard({ user }) {
 }
 
 export function SafeDashboardSection() {
+  const [simulateCrash, setSimulateCrash] = React.useState(false);
   return (
-    <ErrorBoundary fallback={<p>Could not display user card.</p>}>
-      <RiskyUserCard user={{ name: "Asha" }} />
-    </ErrorBoundary>
+    <div>
+      <button onClick={() => setSimulateCrash((c) => !c)}>
+        {simulateCrash ? "Reset User" : "Simulate Render Crash"}
+      </button>
+      <ErrorBoundary key={String(simulateCrash)} fallback={<p>Could not display user card.</p>}>
+        <RiskyUserCard user={simulateCrash ? null : { name: "Asha" }} />
+      </ErrorBoundary>
+    </div>
   );
 }
 

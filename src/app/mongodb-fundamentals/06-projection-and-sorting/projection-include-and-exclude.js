@@ -51,7 +51,8 @@ const users = [
 function applyProjection(docs, projection) {
   const keys = Object.keys(projection);
   const nonIdValues = keys.filter((k) => k !== "_id").map((k) => projection[k]);
-  const hasInclude = nonIdValues.includes(1);
+  const onlyIdIncluded = keys.length === 1 && projection._id === 1;
+  const hasInclude = nonIdValues.includes(1) || onlyIdIncluded;
   const hasExclude = nonIdValues.includes(0);
 
   if (hasInclude && hasExclude) {
@@ -60,6 +61,10 @@ function applyProjection(docs, projection) {
 
   return docs.map((doc) => {
     const out = {};
+    if (onlyIdIncluded) {
+      out._id = doc._id;
+      return out;
+    }
     if (hasInclude) {
       if (projection._id !== 0) out._id = doc._id;
       for (const k of keys) {

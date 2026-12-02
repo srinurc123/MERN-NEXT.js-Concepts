@@ -68,20 +68,20 @@ async function runNotesCommand(filePath, [command, ...args]) {
 
 async function main() {
   const cliArgs = process.argv.slice(2);
-  const storePath = path.join(os.tmpdir(), `cli-notes-${process.pid}.json`);
 
   if (cliArgs.length > 0) {
-    // Real terminal invocation mode!
-    console.log(await runNotesCommand(storePath, cliArgs));
+    // Persistent store when invoked via CLI arguments (`node simple-cli-notes-app.js add "Study"`)
+    const persistentPath = path.join(os.tmpdir(), "node-fundamentals-cli-notes.json");
+    console.log(await runNotesCommand(persistentPath, cliArgs));
   } else {
-    // Self-demo when run with no CLI args
-    console.log(await runNotesCommand(storePath, ["add", "Learn Node streams"]));
-    console.log(await runNotesCommand(storePath, ["add", "Practice Event Loop"]));
-    console.log("Notes list:", await runNotesCommand(storePath, ["list"]));
-    console.log(await runNotesCommand(storePath, ["remove", "1"]));
+    // Isolated self-demo when run with no CLI args (cleans up temp file!)
+    const demoPath = path.join(os.tmpdir(), `cli-notes-demo-${process.pid}.json`);
+    console.log(await runNotesCommand(demoPath, ["add", "Learn Node streams"]));
+    console.log(await runNotesCommand(demoPath, ["add", "Practice Event Loop"]));
+    console.log("Notes list:", await runNotesCommand(demoPath, ["list"]));
+    console.log(await runNotesCommand(demoPath, ["remove", "1"]));
+    await fsp.rm(demoPath, { force: true });
   }
-
-  await fsp.rm(storePath, { force: true });
 }
 
 main();

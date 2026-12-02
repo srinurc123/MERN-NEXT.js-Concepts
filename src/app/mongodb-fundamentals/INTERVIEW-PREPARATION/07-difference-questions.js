@@ -53,6 +53,18 @@ const comparisons = [
     pair: "12. COLLSCAN vs IXSCAN & Single vs Compound Index",
     diff: "`COLLSCAN` reads every document in the collection O(n); `IXSCAN` jumps directly via B-tree index O(log n). Single indexes sort 1 field; Compound indexes sort multiple fields obeying Left-Prefix & ESR.",
   },
+  {
+    pair: "13. updateOne() vs findOneAndUpdate()",
+    diff: "`updateOne()` modifies 1 match and returns write stats (`matchedCount`, `modifiedCount`). `findOneAndUpdate()` updates atomically and returns the document itself (`{ returnDocument: 'before' | 'after' }`).",
+  },
+  {
+    pair: "14. countDocuments() vs estimatedDocumentCount()",
+    diff: "`countDocuments(filter)` scans/counts exact matching docs (accepts filters). `estimatedDocumentCount()` reads collection metadata in O(1) for instant whole-collection totals (no filter).",
+  },
+  {
+    pair: "15. $in vs $all",
+    diff: "`$in: ['js', 'node']` matches if a field equals AT LEAST ONE value in the list; `$all: ['js', 'node']` requires an array field to contain EVERY listed value.",
+  },
 ];
 
 console.log(`Loaded ${comparisons.length} MongoDB Difference Questions.`);

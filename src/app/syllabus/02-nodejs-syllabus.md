@@ -1,16 +1,16 @@
 # 02 — Node.js Syllabus (`src/app/nodejs-fundamentals/`)
 
 - **Root Documentation**: [README.md](../nodejs-fundamentals/README.md) | [PROGRESS-CHECKLIST.md](../nodejs-fundamentals/PROGRESS-CHECKLIST.md)
-- **Totals**: 14 Concept Modules (**72** concept `.js` files) + **16** Interview Preparation files (**90** files total).
+- **Totals**: 14 Concept Modules (**75** concept `.js` files) + **16** Interview Preparation files (**93** files total).
 
 ---
 
 ## Concept Modules
 
-### `01-fundamentals/` (9 files)
+### `01-fundamentals/` (10 files)
 - `what-is-nodejs-and-why-use-it.js`, `nodejs-vs-javascript-and-browser.js`
 - `nodejs-runtime-v8-and-libuv.js`, `nodejs-architecture-and-single-thread.js`
-- `non-blocking-io-and-sync-vs-async.js`, `event-driven-architecture.js`
+- `non-blocking-io-and-sync-vs-async.js`, `event-driven-architecture.js`, `worker-threads-and-cluster-overview.js`
 - `how-nodejs-executes-js.js`, `nodejs-repl.js`, `installing-versions-and-running-node.js`
 
 ### `02-npm-and-project-setup/` (6 files)
@@ -22,8 +22,8 @@
 - `what-are-modules-and-types.js`, `commonjs-require-and-module-exports.js`, `exports-vs-module-exports.js`
 - `es-modules-import-export.js`, `commonjs-vs-es-modules.js`, `module-caching.js`
 
-### `04-core-modules/` (6 files)
-- `url-module.js`, `timers-module.js`, `crypto-basics.js`, `util-module.js`, `process-module-overview.js`, `buffer-basics-intro.js`
+### `04-core-modules/` (7 files)
+- `url-module.js`, `timers-module.js`, `crypto-basics.js`, `fetch-and-abort-controller.js`, `util-module.js`, `process-module-overview.js`, `buffer-basics-intro.js`
 
 ### `05-filesystem/` (6 files)
 - `fs-overview-sync-vs-async.js`, `fs-callbacks-vs-promises.js`, `reading-files.js`
@@ -54,9 +54,9 @@
 - `process-object-and-argv.js`, `environment-variables-and-dotenv.js`
 - `process-nextTick-explained.js`, `graceful-shutdown-sigint-sigterm.js`
 
-### `13-error-handling/` (4 files)
+### `13-error-handling/` (5 files)
 - `error-types-and-try-catch.js`, `async-error-handling.js`
-- `unhandled-rejections-and-common-errors.js`, `debugging-and-console-methods.js`
+- `unhandled-rejections-and-common-errors.js`, `debugging-and-console-methods.js`, `memory-leaks-and-diagnostics.js`
 
 ### `14-practical-examples/` (4 files)
 - `reading-and-writing-json-files.js`, `simple-cli-notes-app.js`

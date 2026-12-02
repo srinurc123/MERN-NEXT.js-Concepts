@@ -14,6 +14,7 @@
 - [ ] `link-and-navigation-hooks.js`
 - [ ] `redirects-and-not-found.js`
 - [ ] `proxy-and-middleware-basics.js`
+- [ ] `generate-static-params.js`
 
 ## 03 - Rendering
 - [ ] `csr-ssr-ssg-isr-comparison.js`
@@ -34,6 +35,7 @@
 - [ ] `revalidation-path-and-tag.js`
 - [ ] `parallel-vs-sequential-fetching.js`
 - [ ] `dynamic-data-and-error-handling.js`
+- [ ] `react-cache-and-data-security.js`
 
 ## 06 - Route Handlers
 - [ ] `route-handlers-basics.js`

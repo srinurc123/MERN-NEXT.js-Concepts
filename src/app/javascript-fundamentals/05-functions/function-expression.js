@@ -228,6 +228,7 @@ function runCommonMistakes() {
   const outerFn = function innerName() {
     return "Inside";
   };
+  console.log("3. Valid call via outerFn():", outerFn());
   try {
     innerName(); // Incorrect: `innerName` only exists inside the function body!
   } catch (err) {

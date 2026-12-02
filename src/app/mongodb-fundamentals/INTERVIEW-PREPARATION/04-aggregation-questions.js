@@ -45,7 +45,7 @@ const questions = [
     id: 7,
     question: "What is the difference between `$project` and `$addFields` (`$set`)?",
     answer:
-      "`$project` reshapes documents by keeping ONLY the fields you explicitly list (`1` or computed expressions). `$addFields` keeps all existing fields and just adds or updates specific computed fields.",
+      "`$project` reshapes documents by keeping ONLY the fields you explicitly list (`1` or computed expressions)—except `_id`, which is still included by default unless `_id: 0`. `$addFields` keeps all existing fields and just adds or updates specific computed fields.",
   },
   {
     id: 8,

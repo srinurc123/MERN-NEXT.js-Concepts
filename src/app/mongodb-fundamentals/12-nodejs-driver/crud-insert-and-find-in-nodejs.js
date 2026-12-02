@@ -64,7 +64,9 @@ class MockObjectId {
     this.value = id || `660a0000000000000000000${counter++}`;
   }
   static isValid(id) {
-    return typeof id === "string" && id.length > 0;
+    // Note: Real `bson` ObjectId.isValid() returns true for ANY 12-char string (like "12characters")!
+    // Always add a 24-char hex check when validating REST/URL parameters:
+    return typeof id === "string" && /^[a-f\d]{24}$/i.test(id);
   }
   toString() {
     return this.value;

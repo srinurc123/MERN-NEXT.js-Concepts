@@ -38,7 +38,7 @@ const orders = [
 ];
 
 // ------------------------------------------------------------
-// PROBLEM 1: CRUD Query — Find paid orders for u1 or > 50k excluding tags
+// PROBLEM 1: CRUD Query — Find paid orders for u1 or >= 50k excluding tags
 // mongosh: db.orders.find({ status: "paid", $or: [{ userId: "u1" }, { "items.price": { $gte: 50000 } }] }, { tags: 0 })
 // ------------------------------------------------------------
 const p1 = orders
@@ -54,15 +54,18 @@ const p2 = orders.filter((o) => o.items.some((i) => i.qty >= 2 && i.price <= 500
 console.log("Problem 2 ($elemMatch match):", p2.map((o) => o._id));
 
 // ------------------------------------------------------------
-// PROBLEM 3: Array Update — Add tag uniquely ($addToSet) + update item qty via positional $
+// PROBLEM 3: Array Update — Add tag uniquely ($addToSet), update item via $, & remove via $pull
 // mongosh:
 //   db.orders.updateOne({ _id: "o2" }, { $addToSet: { tags: "priority" } });
 //   db.orders.updateOne({ _id: "o1", "items.sku": "MOUSE" }, { $inc: { "items.$.qty": 1 } });
+//   db.orders.updateOne({ _id: "o1" }, { $pull: { tags: "gift" } });
 // ------------------------------------------------------------
-if (!orders[1].tags.includes("priority")) orders[1].tags.push("priority");
-const mouseItem = orders[0].items.find((i) => i.sku === "MOUSE");
+const p3Orders = structuredClone(orders);
+if (!p3Orders[1].tags.includes("priority")) p3Orders[1].tags.push("priority");
+const mouseItem = p3Orders[0].items.find((i) => i.sku === "MOUSE");
 if (mouseItem) mouseItem.qty += 1;
-console.log("Problem 3 (Array updates): o2.tags =", orders[1].tags, "| o1 MOUSE qty =", mouseItem.qty);
+p3Orders[0].tags = p3Orders[0].tags.filter((t) => t !== "gift");
+console.log("Problem 3 (Array updates): o2.tags =", p3Orders[1].tags, "| o1 MOUSE qty =", mouseItem.qty, "| o1 tags =", p3Orders[0].tags);
 
 // ------------------------------------------------------------
 // PROBLEM 4: Pagination (Sort + Skip + Limit) AND Cursor Pagination
@@ -91,7 +94,10 @@ for (const o of orders.filter((d) => d.status === "paid")) {
     revByUser[o.userId] = (revByUser[o.userId] || 0) + item.qty * item.price;
   }
 }
-console.log("Problem 5 (Paid revenue per user):", revByUser);
+const sortedRev = Object.entries(revByUser)
+  .map(([_id, totalSpent]) => ({ _id, totalSpent }))
+  .sort((a, b) => b.totalSpent - a.totalSpent);
+console.log("Problem 5 (Paid revenue per user sorted desc):", sortedRev);
 
 // ------------------------------------------------------------
 // PROBLEM 6: $unwind Analytics — Units sold per SKU sorted descending
@@ -107,7 +113,10 @@ const skuSales = {};
 for (const o of orders.filter((d) => d.status === "paid")) {
   for (const i of o.items) skuSales[i.sku] = (skuSales[i.sku] || 0) + i.qty;
 }
-console.log("Problem 6 ($unwind units per SKU):", skuSales);
+const sortedSkus = Object.entries(skuSales)
+  .map(([_id, totalQty]) => ({ _id, totalQty }))
+  .sort((a, b) => b.totalQty - a.totalQty);
+console.log("Problem 6 ($unwind units per SKU sorted desc):", sortedSkus);
 
 // ------------------------------------------------------------
 // PROBLEM 7: $lookup Join — Attach user info onto orders
@@ -118,13 +127,14 @@ console.log("Problem 6 ($unwind units per SKU):", skuSales);
 // ])
 // ------------------------------------------------------------
 const usersMap = { u1: { _id: "u1", name: "Asha" }, u2: { _id: "u2", name: "Rohan" } };
-const p7 = orders.slice(0, 2).map((o) => ({ _id: o._id, customerName: usersMap[o.userId]?.name }));
+const p7 = orders.map((o) => ({ _id: o._id, customerName: usersMap[o.userId]?.name ?? null }));
 console.log("Problem 7 ($lookup joined view):", p7);
 
 // ------------------------------------------------------------
-// PROBLEM 8: Node.js Atomic Stock Deduction Helper
+// PROBLEM 8: Node.js Atomic Stock Deduction Helper (Guarding qty > 0!)
 // ------------------------------------------------------------
 async function deductStockAtomically(productsCol, productId, qty) {
+  if (!Number.isInteger(qty) || qty <= 0) throw new RangeError("qty must be a positive integer");
   // Real Node.js driver call:
   const res = await productsCol.updateOne(
     { _id: productId, stock: { $gte: qty } },

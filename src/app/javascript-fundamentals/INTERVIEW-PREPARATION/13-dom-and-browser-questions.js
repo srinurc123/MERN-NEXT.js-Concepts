@@ -32,5 +32,23 @@ Q4. Compare `localStorage`, `sessionStorage`, and Cookies.
 /*
 Q5. What is the difference between `textContent` and `innerHTML`?
 - Difficulty: Easy
+- What interviewer expects: Safe plain text vs HTML parsing + XSS vector.
+- Common Mistake: Rendering user comments with `element.innerHTML = comment`.
 - Speakable Answer: "`textContent` sets plain text safely and fast, whereas `innerHTML` parses HTML strings—creating an XSS vulnerability if you insert untrusted user input."
+*/
+
+/*
+Q6. Compare `<script>`, `<script async>`, and `<script defer>` (and `DOMContentLoaded` vs `load`).
+- Difficulty: Medium
+- What interviewer expects: HTML parsing blocking + execution order guarantees.
+- Common Mistake: Thinking `async` preserves script tag order (`defer` preserves order; `async` does not!).
+- Speakable Answer: "Plain `<script>` pauses HTML parsing until downloaded and run. Both `async` and `defer` download in parallel: `async` runs immediately when ready (interrupting parsing, unordered), while `defer` waits until HTML parsing finishes, runs scripts in order, and fires right before `DOMContentLoaded` (`load` fires later after images/styles finish)."
+*/
+
+/*
+Q7. What is CORS and when does a browser send a preflight `OPTIONS` request?
+- Difficulty: Medium
+- What interviewer expects: Browser Same-Origin enforcement, response headers, preflight trigger.
+- Common Mistake: Thinking CORS blocks Postman/curl or setting `Access-Control-Allow-Origin: *` alongside `credentials: "include"`.
+- Speakable Answer: "CORS is a browser security rule controlling cross-origin (`protocol + host + port`) API calls using server response headers like `Access-Control-Allow-Origin`. Non-simple requests (like `application/json` `POST`, `PUT`/`DELETE`, or `Authorization` headers) trigger an automatic `OPTIONS` preflight check first. Sending cookies requires `credentials: 'include'` and an explicit allowed origin, never `*`."
 */

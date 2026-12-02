@@ -38,11 +38,13 @@
  *   { _id: "p1" },
  *   {
  *     $set: { title: "Pro Mouse" },
+ *     $setOnInsert: { createdAt: new Date() }, // Applied ONLY if upsert creates a new doc!
  *     $inc: { stock: -1, sold: 1 },
  *     $mul: { price: 0.9 },
  *     $unset: { tempPromoCode: "" },
  *     $rename: { oldSku: "sku" }
- *   }
+ *   },
+ *   { upsert: true }
  * );
  */
 
@@ -136,7 +138,7 @@ console.log("After:", product);
  * ============================================================
  * 13. QUICK REVISION
  * ============================================================
- * - `$set`: set/add fields.
+ * - `$set`: set/add fields; `$setOnInsert`: set ONLY when an upsert inserts a new doc.
  * - `$unset`: delete fields.
  * - `$inc`: increment/decrement atomically.
  * - `$mul`: multiply number atomically.

@@ -41,18 +41,19 @@ import React, { useEffect, useState } from "react";
 
 // Correct Pattern: Hooks at Top Level, Conditions INSIDE Hooks or Early Return AFTER Hooks
 export function UserBanner({ isLoggedIn }) {
-  const [greeting, setGreeting] = useState("Welcome"); // Hook #1 always runs
-  const [count, setCount] = useState(0);               // Hook #2 always runs
+  const [count, setCount] = useState(0); // Hook #1 always runs
+  // Derived directly during render (no useEffect needed for derived state!)
+  const greeting = isLoggedIn ? "Welcome back, Member!" : "Please sign in";
 
   useEffect(() => {
     // Conditional logic goes INSIDE the hook, NOT wrapping the hook!
     if (!isLoggedIn) return;
-    setGreeting("Welcome back, Member!");
-  }, [isLoggedIn]);
+    document.title = `Member Visits: ${count}`;
+  }, [isLoggedIn, count]);
 
   // Early return MUST come AFTER all hook calls!
   if (!isLoggedIn) {
-    return <p>Please sign in</p>;
+    return <p>{greeting}</p>;
   }
 
   return (

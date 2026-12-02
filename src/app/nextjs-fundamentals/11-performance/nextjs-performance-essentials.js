@@ -7,7 +7,7 @@
 The highest-impact performance habits for 1-year Next.js developers:
 1. Keep `"use client"` boundaries small (less JS sent to browser!).
 2. Fetch independent data in parallel (`Promise.all`) or stream with `<Suspense>`.
-3. Use `next/image` (auto WebP/sizing + `priority` on hero) and `next/font`.
+3. Use `next/image` (auto WebP/sizing + `preload`/`fetchPriority="high"` on hero) and `next/font`.
 4. Lazy-load heavy client-only widgets (charts, editors) with `next/dynamic`.
 5. Cache shared non-personal reads appropriately (`"use cache"` + `cacheLife`).
 
@@ -71,7 +71,7 @@ Performance tab when pages feel slow.
 - Mistake 1: Importing giant libraries (`lodash`, `moment`, `chart.js`) into a
   `"use client"` component instead of running formatting on the server or using
   lightweight ES imports / `next/dynamic`.
-- Mistake 2: Omitting `priority` on the main hero `<Image />`, hurting LCP!
+- Mistake 2: Omitting `preload` (Next 16 replacement for deprecated `priority`) on the main hero `<Image />`, hurting LCP!
 
 12. INTERVIEW POINTS
 1. Name 4 ways to improve performance in a Next.js App Router app:

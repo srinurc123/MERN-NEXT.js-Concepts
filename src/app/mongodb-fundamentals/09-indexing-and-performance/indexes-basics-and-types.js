@@ -46,6 +46,10 @@
  *
  * // 5. Text index (basic keyword search on strings):
  * db.articles.createIndex({ title: "text", body: "text" });
+ * db.articles.find(
+ *   { $text: { $search: "mongodb indexing" } },
+ *   { score: { $meta: "textScore" } }
+ * ).sort({ score: { $meta: "textScore" } });
  */
 
 // ============================================================

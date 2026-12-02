@@ -37,3 +37,16 @@ console.log("4b. path.resolve('/a', '/b'):", path.resolve("/a", "/b")); // C:\b 
 // 5. `Buffer.from` byte length vs string length
 const s = "Hi 🚀";
 console.log("5. str.length:", s.length, "| Buffer.byteLength:", Buffer.byteLength(s)); // 5 vs 7
+
+// 6. `EventEmitter.emit()` runs SYNCHRONOUSLY!
+const { EventEmitter } = require("node:events");
+const bus = new EventEmitter();
+bus.on("ping", () => console.log("6B: Event listener"));
+console.log("6A: Before emit");
+bus.emit("ping");
+console.log("6C: After emit");
+// Output: 6A -> 6B -> 6C
+
+// 7. `process.env` boolean trap!
+const fakeEnv = { DEBUG: "false" };
+console.log("7. Boolean('false'):", Boolean(fakeEnv.DEBUG), "| Correct check:", fakeEnv.DEBUG === "true"); // true | false

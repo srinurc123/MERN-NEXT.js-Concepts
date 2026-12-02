@@ -81,10 +81,13 @@ myWallet.deposit(50);
 console.log("Public getter balance:", myWallet.balance);
 
 // Trying to mutate `myWallet.#balance` outside the class is a SyntaxError!
-// Trying to overwrite read-only getter in strict mode throws TypeError:
+// Trying to overwrite a read-only getter in strict mode throws TypeError:
+// (Note: `"use strict"` must be at script/function top, not inside a plain `{}` block!)
 try {
-  "use strict";
-  myWallet.balance = 9999; // No `set balance` defined -> ignored or TypeError in strict mode
+  (() => {
+    "use strict";
+    myWallet.balance = 9999; // No `set balance` defined -> throws TypeError in strict mode
+  })();
 } catch (err) {
   console.log("Writing read-only getter:", err.name);
 }

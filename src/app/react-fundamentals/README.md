@@ -13,12 +13,12 @@ Every concept has its **own dedicated `.jsx` file** written in clear, simple Eng
 | **1. Core Basics** | [01-react-basics](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/react-fundamentals/01-react-basics) | What React is, Virtual DOM, JSX rules, components, `"use client"`, re-rendering & batching |
 | **2. Props & Rendering** | [02-props-and-rendering](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/react-fundamentals/02-props-and-rendering) | Props, `children` & composition, conditional rendering (`0 &&` trap), lists & `key`, lifting state up |
 | **3. Essential Hooks** | [03-hooks-core](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/react-fundamentals/03-hooks-core) | `useState`, `useEffect` & cleanup, `useRef`, `useContext`, `useReducer`, Rules of Hooks |
-| **4. Events & Forms** | [04-events-and-forms](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/react-fundamentals/04-events-and-forms) | Event handlers, controlled vs uncontrolled inputs, multi-field forms, `preventDefault` & `stopPropagation` |
-| **5. Data Fetching & Async** | [05-data-fetching-and-async](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/react-fundamentals/05-data-fetching-and-async) | Fetching in `useEffect`, `AbortController` race conditions, debounced search, Server State (React Query/SWR) |
-| **6. Performance Essentials** | [06-performance-essentials](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/react-fundamentals/06-performance-essentials) | `React.memo`, `useMemo`, `useCallback`, `React.lazy` & `<Suspense>` |
-| **7. Custom Hooks & Patterns** | [07-custom-hooks-and-patterns](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/react-fundamentals/07-custom-hooks-and-patterns) | Custom hooks (`useToggle`, `useDebounce`, `useFetch`), prop drilling vs composition/Context/Zustand, Error Boundaries |
-| **8. Routing & Real-World** | [08-routing-and-real-world-react](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/react-fundamentals/08-routing-and-real-world-react) | SPA routing (`Link` vs `<a>`), auth & protected routes, optimistic UI & pagination, common React bugs |
-| **9. Interview Prep** | [INTERVIEW-PREPARATION](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/react-fundamentals/INTERVIEW-PREPARATION) | 8 Q&A files, bug-finding puzzles, 8 machine coding challenges, real-world scenarios |
+| **4. Events & Forms** | [04-events-and-forms](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/react-fundamentals/04-events-and-forms) | Event handlers, controlled vs uncontrolled inputs, multi-field forms, `preventDefault` & `stopPropagation`, file uploads & reusable fields |
+| **5. Data Fetching & Async** | [05-data-fetching-and-async](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/react-fundamentals/05-data-fetching-and-async) | Fetching in `useEffect`, `AbortController` race conditions, debounced search, Server State (React Query/SWR), Axios CRUD |
+| **6. Performance Essentials** | [06-performance-essentials](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/react-fundamentals/06-performance-essentials) | `React.memo`, `useMemo`, `useCallback`, `React.lazy` & `<Suspense>`, React 19 Compiler note |
+| **7. Custom Hooks & Patterns** | [07-custom-hooks-and-patterns](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/react-fundamentals/07-custom-hooks-and-patterns) | Custom hooks (`useFetch`), prop drilling vs Context/Redux Toolkit, Error Boundaries, Portals, RTL Testing & Accessibility |
+| **8. Routing & Real-World** | [08-routing-and-real-world-react](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/react-fundamentals/08-routing-and-real-world-react) | SPA routing, React Router, auth & protected routes, optimistic UI & pagination, React 19 hooks/actions, common bugs |
+| **9. Interview Prep** | [INTERVIEW-PREPARATION](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/react-fundamentals/INTERVIEW-PREPARATION) | 8 topic Q&A files, bug-finding puzzles, 10 machine coding challenges, real-world scenarios |
 
 See [PROGRESS-CHECKLIST.md](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/react-fundamentals/PROGRESS-CHECKLIST.md) for the standalone trackable checklist.
 
@@ -28,7 +28,7 @@ See [PROGRESS-CHECKLIST.md](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20P
 
 1. **Read one `.jsx` file at a time (10–15 mins):** Focus on **why we need it**, **common mistakes**, and **interview points**.
 2. **Import any component in [page.tsx](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/page.tsx)** to test it live with `npm run dev`!
-3. **Practice the 8 Machine Coding Challenges** in [09-react-machine-coding-challenges.jsx](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/react-fundamentals/INTERVIEW-PREPARATION/09-react-machine-coding-challenges.jsx) from scratch in 20–30 minutes each (Counter, Todo CRUD, Debounced Search, Tabs, Accordion, Modal, Pagination, `useFetch`).
+3. **Practice the 10 Machine Coding Challenges** in [09-react-machine-coding-challenges.jsx](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/react-fundamentals/INTERVIEW-PREPARATION/09-react-machine-coding-challenges.jsx) from scratch in 20–30 minutes each (Counter, Todo CRUD, Debounced Search, Tabs, Accordion, Modal, Pagination, `useFetch`, Stopwatch, Click-Outside Dropdown).
 4. **Master Key Comparisons:**
    - Props vs State | Controlled vs Uncontrolled | `useState` vs `useRef` | `useState` vs `useReducer`
    - `React.memo` vs `useMemo` vs `useCallback` | Composition (`children`) vs Context vs Zustand/Redux
@@ -87,6 +87,7 @@ See [PROGRESS-CHECKLIST.md](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20P
 - [ ] `error-boundaries-basics.jsx`
 - [ ] `redux-toolkit-basics.jsx`
 - [ ] `react-portals.jsx`
+- [ ] `react-testing-and-a11y-basics.jsx`
 
 ### 08 - Routing & Real-World React
 - [ ] `client-side-routing-basics.jsx`
@@ -94,6 +95,7 @@ See [PROGRESS-CHECKLIST.md](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20P
 - [ ] `authentication-flow-in-react.jsx`
 - [ ] `optimistic-ui-and-pagination.jsx`
 - [ ] `common-react-bugs-and-debugging.jsx`
+- [ ] `react-19-hooks-and-actions.jsx`
 
 ### INTERVIEW-PREPARATION
 - [ ] `01-react-basics-and-jsx-questions.js`

@@ -51,6 +51,7 @@ Check off each file (`[x]`) once you understand it and can explain its common mi
 - [ ] `error-boundaries-basics.jsx`
 - [ ] `redux-toolkit-basics.jsx`
 - [ ] `react-portals.jsx`
+- [ ] `react-testing-and-a11y-basics.jsx`
 
 ## 08 - Routing & Real-World React
 - [ ] `client-side-routing-basics.jsx`
@@ -58,6 +59,7 @@ Check off each file (`[x]`) once you understand it and can explain its common mi
 - [ ] `authentication-flow-in-react.jsx`
 - [ ] `optimistic-ui-and-pagination.jsx`
 - [ ] `common-react-bugs-and-debugging.jsx`
+- [ ] `react-19-hooks-and-actions.jsx`
 
 ## INTERVIEW-PREPARATION
 - [ ] `01-react-basics-and-jsx-questions.js`

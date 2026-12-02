@@ -48,7 +48,12 @@ function ProtectedRoute({ user, isCheckingAuth, onRedirectLogin, children }) {
 
 export function AuthFlowDemo() {
   const [user, setUser] = useState(null);
-  const [isCheckingAuth] = useState(false);
+  const [isCheckingAuth, setIsCheckingAuth] = useState(true);
+
+  React.useEffect(() => {
+    const id = setTimeout(() => setIsCheckingAuth(false), 150);
+    return () => clearTimeout(id);
+  }, []);
 
   return (
     <div>

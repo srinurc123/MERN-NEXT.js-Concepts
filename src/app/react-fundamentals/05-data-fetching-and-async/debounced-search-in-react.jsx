@@ -56,7 +56,10 @@ export function DebouncedProductSearch() {
     fetch(`/api/products?q=${encodeURIComponent(debouncedQuery)}`, {
       signal: controller.signal,
     })
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
       .then((data) => setResults(data.items ?? []))
       .catch((err) => {
         if (err.name !== "AbortError") console.error(err);

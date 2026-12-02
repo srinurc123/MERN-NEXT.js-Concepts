@@ -51,11 +51,15 @@ export function CachedUserBadge({ userId }) {
     let ignore = false;
     setLoading(true);
     fetch(`/api/users/${userId}`)
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
       .then((data) => {
         simpleCache.set(userId, data); // Cache for next mount!
         if (!ignore) setUser(data);
       })
+      .catch((err) => console.error("User fetch failed:", err))
       .finally(() => {
         if (!ignore) setLoading(false);
       });

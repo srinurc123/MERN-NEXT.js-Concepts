@@ -70,7 +70,7 @@ registerUser("Asha", "asha@example.com");
 9. EXPECTED OUTPUT
 Doorbell rang! Visitor: Courier
 [Email] Sending welcome email to asha@example.com
-[Audit] Logged signup for asha@example.com
+[Audit] Logged signup for Asha
 
 10. HOW NODE.JS EXECUTES THIS
 `EventEmitter` keeps an internal map `{ eventName: [fn1, fn2] }`. Calling `.emit()`

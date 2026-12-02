@@ -7,9 +7,9 @@
 The **Event Loop** (powered by Libuv) is the coordinator that lets single-threaded
 Node.js perform non-blocking async work:
 - **Call Stack**: Executes synchronous JS code line by line (LIFO).
-- **Microtask Queue**: Holds `process.nextTick()` (highest priority!) and
-  `Promise.then/catch/finally` / `await` callbacks. Drains AFTER sync code and
-  BETWEEN every Event Loop phase!
+- **`nextTick` Queue & Microtask Queue**: Hold `process.nextTick()` (Node's own queue,
+  draining FIRST!) followed by V8's Microtask Queue (`Promise.then/catch/finally`,
+  `queueMicrotask`, `await` continuations). Both drain AFTER sync code and BETWEEN Event Loop phases!
 - **Callback / Macrotask Queues**: Hold `setTimeout`, I/O (`fs`, `http`), and
   `setImmediate` callbacks waiting for their Event Loop phase.
 

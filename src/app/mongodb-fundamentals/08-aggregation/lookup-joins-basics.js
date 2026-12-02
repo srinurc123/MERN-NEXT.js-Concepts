@@ -99,8 +99,18 @@ console.log("Example 2 (After $unwind preserveNullAndEmptyArrays):", flattened);
  * 10. REAL-WORLD USAGE
  * ============================================================
  * - Populating author details on posts or customer info on order tables.
- * - Use `$lookup` pipeline syntax (`let` + `pipeline`) when you want to filter or project
- *   inside the joined collection so you don't fetch `passwordHash`!
+ * - Pipeline `$lookup` (`let` + `pipeline`) to filter/project inside the join so `passwordHash` isn't fetched:
+ *   {
+ *     $lookup: {
+ *       from: "users",
+ *       let: { uid: "$userId" },
+ *       pipeline: [
+ *         { $match: { $expr: { $eq: ["$_id", "$$uid"] } } },
+ *         { $project: { name: 1, email: 1 } }
+ *       ],
+ *       as: "customer"
+ *     }
+ *   }
  *
  * ============================================================
  * 11. COMMON MISTAKES

@@ -86,6 +86,7 @@ Adding security headers, locale redirects, A/B rewrites, optimistic login redire
 13. QUICK REVISION
 - Next.js 16 uses `proxy.js` (`export function proxy(req)`)—previously `middleware.js`.
 - Always configure `config.matcher` so static assets are skipped.
+- Runs exclusively on the **Node.js runtime** in Next.js 16 (Edge runtime is unsupported in `proxy.js`).
 - Keep Proxy fast and lightweight; always enforce real auth at data boundaries too.
 
 14. PRACTICE EXERCISES

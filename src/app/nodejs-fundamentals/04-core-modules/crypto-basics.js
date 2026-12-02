@@ -47,6 +47,17 @@ const digest1 = sha256(payload);
 const digest2 = sha256(payload);
 console.log("3. SHA-256 deterministic?", digest1 === digest2, "| len:", digest1.length);
 
+// Example 3: Salted password hashing (`scryptSync`), Webhook HMAC & timingSafeEqual
+const salt = crypto.randomBytes(16).toString("hex");
+const derivedHash = crypto.scryptSync("myPassword123", salt, 32).toString("hex");
+const checkHash = crypto.scryptSync("myPassword123", salt, 32).toString("hex");
+const passwordMatch = crypto.timingSafeEqual(
+  Buffer.from(derivedHash, "hex"),
+  Buffer.from(checkHash, "hex")
+);
+const webhookSig = crypto.createHmac("sha256", "webhook-secret").update(payload).digest("hex");
+console.log("4. scrypt timingSafeEqual match?", passwordMatch, "| HMAC len:", webhookSig.length);
+
 /*
 8. LINE-BY-LINE EXPLANATION
 - `crypto.randomUUID()` creates a standard v4 UUID (`xxxxxxxx-xxxx-4xxx-...`).

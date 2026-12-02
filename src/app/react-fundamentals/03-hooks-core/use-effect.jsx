@@ -96,8 +96,9 @@ J. IMPORTANT INTERVIEW POINTS
    AND when the component unmounts.
 2. Why shouldn't you use `useEffect` to compute `filteredItems` from `items` and `search`?
    Causes an unnecessary extra render—derive values directly during render (or `useMemo`).
-3. Why does `useEffect` run twice in development? React 18+ StrictMode intentionally
-   double-invokes mount/cleanup in dev to expose missing cleanups.
+3. Why does `useEffect` (and renders) run twice in development? React 18/19 StrictMode
+   intentionally double-invokes component render bodies, `useState` updaters/initializers,
+   `useMemo`, and `useEffect` mount/cleanup in dev to expose impure mutations & missing cleanups.
 
 K. QUICK REVISION
 - `[]` = once on mount; `[dep]` = on mount + when `dep` changes; no array = every render.

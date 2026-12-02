@@ -37,12 +37,14 @@
  * const uri = process.env.MONGODB_URI; // e.g. "mongodb+srv://<user>:<password>@cluster.mongodb.net/?retryWrites=true"
  * const client = new MongoClient(uri, { maxPoolSize: 20 });
  *
- * let cachedDb = null;
+ * // Cache the PROMISE (before await!) so concurrent cold starts never connect twice!
+ * // In Next.js dev mode, store it on `globalThis._mongoClientPromise` to survive HMR.
+ * let clientPromise = globalThis._mongoClientPromise ?? client.connect();
+ * if (process.env.NODE_ENV !== "production") globalThis._mongoClientPromise = clientPromise;
+ *
  * async function getDb() {
- *   if (cachedDb) return cachedDb;
- *   await client.connect();
- *   cachedDb = client.db(process.env.MONGODB_DB || "app_db");
- *   return cachedDb;
+ *   const connected = await clientPromise;
+ *   return connected.db(process.env.MONGODB_DB || "app_db");
  * }
  */
 
@@ -55,22 +57,22 @@ function createDbConnector(uri) {
   }
 
   let connectionCount = 0;
-  let cachedDb = null;
+  let clientPromise = null; // Cache pending Promise BEFORE awaiting!
 
   // In production, replace with real `new MongoClient(uri)` from the `mongodb` package
   async function connectToDatabase(dbName = "learning_db") {
-    if (cachedDb) {
-      return cachedDb; // Reuse existing pool!
+    if (!clientPromise) {
+      connectionCount++;
+      clientPromise = Promise.resolve({
+        db: (name) => ({
+          databaseName: name,
+          poolCreatedCount: connectionCount,
+          collection: (col) => ({ collectionName: col }),
+        }),
+      });
     }
-    connectionCount++;
-    // await client.connect();
-    // await client.db("admin").command({ ping: 1 });
-    cachedDb = {
-      databaseName: dbName,
-      poolCreatedCount: connectionCount,
-      collection: (name) => ({ collectionName: name }),
-    };
-    return cachedDb;
+    const client = await clientPromise;
+    return client.db(dbName);
   }
 
   return { connectToDatabase, getConnectionCount: () => connectionCount };
@@ -81,13 +83,15 @@ async function runDemo() {
   const fakeEnvUri = process.env.MONGODB_URI || "mongodb://localhost:27017/demo";
   const dbHelper = createDbConnector(fakeEnvUri);
 
-  // Simulate 3 concurrent API requests calling connectToDatabase()
-  const db1 = await dbHelper.connectToDatabase("shop_db");
-  const db2 = await dbHelper.connectToDatabase("shop_db");
-  const db3 = await dbHelper.connectToDatabase("shop_db");
+  // Simulate 3 concurrent API requests calling connectToDatabase() in parallel!
+  const [db1, db2, db3] = await Promise.all([
+    dbHelper.connectToDatabase("shop_db"),
+    dbHelper.connectToDatabase("shop_db"),
+    dbHelper.connectToDatabase("shop_db"),
+  ]);
 
-  console.log("DB1 name:", db1.databaseName, "| same instance as DB2?", db1 === db2, "| same as DB3?", db2 === db3);
-  console.log("Total pools created across 3 requests:", dbHelper.getConnectionCount());
+  console.log("DB1 name:", db1.databaseName, "| poolCreatedCount:", db1.poolCreatedCount);
+  console.log("Total pools created across 3 parallel requests:", dbHelper.getConnectionCount());
 }
 
 runDemo();

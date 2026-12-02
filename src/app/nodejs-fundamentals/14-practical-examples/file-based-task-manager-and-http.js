@@ -63,7 +63,12 @@ async function createTaskServer(dbPath) {
         return sendJson(res, 200, { tasks });
       }
       if (req.method === "POST" && pathname === "/tasks") {
-        const body = await readJsonBody(req);
+        let body;
+        try {
+          body = await readJsonBody(req);
+        } catch {
+          return sendJson(res, 400, { error: "Invalid JSON body" });
+        }
         if (!body.title?.trim()) {
           return sendJson(res, 400, { error: "Task title is required" });
         }

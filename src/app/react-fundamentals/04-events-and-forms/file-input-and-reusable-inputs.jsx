@@ -70,6 +70,8 @@ export function AvatarUploader() {
     return () => URL.revokeObjectURL(url);
   }, [file]);
 
+  const [uploadStatus, setUploadStatus] = useState("");
+
   async function handleUpload(e) {
     e.preventDefault();
     if (!file) return;
@@ -77,10 +79,12 @@ export function AvatarUploader() {
     formData.append("avatar", file);
     // await fetch("/api/upload", { method: "POST", body: formData });
     // Note: Do NOT manually set Content-Type header when sending FormData!
+    setUploadStatus(`Prepared FormData for ${file.name} (${Math.round(file.size / 1024)} KB)`);
   }
 
   return (
     <form onSubmit={handleUpload}>
+      {uploadStatus && <p role="status">{uploadStatus}</p>}
       <FormField
         id="avatar-file"
         label="Upload Avatar"

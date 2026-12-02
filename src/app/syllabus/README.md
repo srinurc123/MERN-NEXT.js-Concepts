@@ -8,12 +8,12 @@ A unified master syllabus indexing every topic, concept file, and interview prep
 
 | # | Stack | Concept Modules | Concept Files | Interview Files | Total Files | Detailed Syllabus |
 |---|---|---:|---:|---:|---:|---|
-| 1 | **JavaScript** (`../javascript-fundamentals/`) | 17 | 121 | 19 | 141 | [01-javascript-syllabus.md](./01-javascript-syllabus.md) |
-| 2 | **Node.js** (`../nodejs-fundamentals/`) | 14 | 72 | 16 | 90 | [02-nodejs-syllabus.md](./02-nodejs-syllabus.md) |
-| 3 | **React** (`../react-fundamentals/`) | 8 | 41 | 11 | 54 | [03-react-syllabus.md](./03-react-syllabus.md) |
-| 4 | **Next.js (App Router v16)** (`../nextjs-fundamentals/`) | 13 | 47 | 10 | 59 | [04-nextjs-syllabus.md](./04-nextjs-syllabus.md) |
-| 5 | **MongoDB** (`../mongodb-fundamentals/`) | 12 | 49 | 10 | 61 | [05-mongodb-syllabus.md](./05-mongodb-syllabus.md) |
-| | **Total** | **64** | **330** | **66** | **405** | [MASTER-PROGRESS-TRACKER.md](./MASTER-PROGRESS-TRACKER.md) |
+| 1 | **JavaScript** (`../javascript-fundamentals/`) | 17 | 125 | 19 | 145 | [01-javascript-syllabus.md](./01-javascript-syllabus.md) |
+| 2 | **Node.js** (`../nodejs-fundamentals/`) | 14 | 75 | 16 | 93 | [02-nodejs-syllabus.md](./02-nodejs-syllabus.md) |
+| 3 | **React** (`../react-fundamentals/`) | 8 | 43 | 11 | 56 | [03-react-syllabus.md](./03-react-syllabus.md) |
+| 4 | **Next.js (App Router v16)** (`../nextjs-fundamentals/`) | 13 | 49 | 10 | 61 | [04-nextjs-syllabus.md](./04-nextjs-syllabus.md) |
+| 5 | **MongoDB** (`../mongodb-fundamentals/`) | 12 | 51 | 10 | 63 | [05-mongodb-syllabus.md](./05-mongodb-syllabus.md) |
+| | **Total** | **64** | **343** | **66** | **418** | [MASTER-PROGRESS-TRACKER.md](./MASTER-PROGRESS-TRACKER.md) |
 
 *(Count includes each library's `README.md` and `PROGRESS-CHECKLIST.md`.)*
 

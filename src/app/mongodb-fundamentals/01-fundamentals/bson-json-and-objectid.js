@@ -12,7 +12,7 @@
      `Decimal128`, `Int32`/`Int64`)!
 - **`ObjectId`**: MongoDB's default 12-byte unique primary key (`_id`) consisting of:
   - 4 bytes: Unix timestamp (seconds when created!)
-  - 5 bytes: Random machine/process value
+  - 5 bytes: Per-process random value
   - 3 bytes: Incrementing counter
 
 3. WHY DO WE NEED IT?
@@ -56,6 +56,18 @@ const jsonVsBson = [
   { feature: "Binary / Decimals", json: "Not native", bson: "BinData, Decimal128" },
 ];
 console.table(jsonVsBson);
+
+// Example 3: Comparing ObjectIds (use .equals() or String(), NEVER `===` on two instances!)
+class SimpleObjectId {
+  constructor(hex) { this.hex = hex; }
+  equals(other) { return this.hex === String(other); }
+  toString() { return this.hex; }
+  toJSON() { return this.hex; }
+}
+const oidA = new SimpleObjectId(sampleObjectId);
+const oidB = new SimpleObjectId(sampleObjectId);
+console.log("oidA === oidB (TRAP - different instances!):", oidA === oidB);
+console.log("oidA.equals(oidB):", oidA.equals(oidB), "| Serialized:", JSON.stringify({ _id: oidA }));
 
 /*
 8. STEP-BY-STEP CODE EXPLANATION

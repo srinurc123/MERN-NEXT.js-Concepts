@@ -61,6 +61,13 @@ const enrichedOrders = orders.map((order) => ({
 
 console.log("Enriched orders:", enrichedOrders);
 
+// 3. `WeakMap`: holds object keys weakly (auto garbage-collected when key object drops)
+const privateMeta = new WeakMap();
+let sessionObj = { id: "s1" };
+privateMeta.set(sessionObj, { createdAt: Date.now() });
+console.log("WeakMap has session?", privateMeta.has(sessionObj));
+sessionObj = null; // Original object can now be garbage-collected cleanly!
+
 /*
 G. STEP-BY-STEP EXECUTION
 1. `counts` tracks occurrences using `.get(framework) ?? 0` + 1.

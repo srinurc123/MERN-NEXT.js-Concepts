@@ -66,8 +66,11 @@ function updateOneWithUpsert(collection, filter, update, options = {}) {
     if (!options.upsert) {
       return { acknowledged: true, matchedCount: 0, modifiedCount: 0, upsertedCount: 0 };
     }
-    // New doc combines equality filter fields + $setOnInsert + update operators
-    doc = { _id: nextId++, ...filter };
+    // New doc combines equality filter fields (skipping $ operators) + $setOnInsert + update operators
+    const equalityFields = Object.fromEntries(
+      Object.entries(filter).filter(([, v]) => typeof v !== "object" || v === null)
+    );
+    doc = { _id: nextId++, ...equalityFields };
     if (update.$setOnInsert) Object.assign(doc, update.$setOnInsert);
     if (update.$set) Object.assign(doc, update.$set);
     if (update.$inc) {

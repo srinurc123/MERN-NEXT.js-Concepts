@@ -37,3 +37,15 @@ Q5. Why are `<input type="file">` inputs always uncontrolled in React?
 - Difficulty: Easy
 - Short Interview Answer: "For browser security, JavaScript cannot programmatically set the path/value of a file input. We read `e.target.files[0]` on change, optionally preview with `URL.createObjectURL` (cleaned up via `URL.revokeObjectURL`), and upload via `FormData`."
 */
+
+/*
+Q6. What changed in React 19 for `ref`, `useActionState`, `useFormStatus`, and React Compiler?
+- Difficulty: Easy / Medium
+- Short Interview Answer: "In React 19, function components accept `ref` directly as a prop without `forwardRef`. `useActionState` tracks async form action results + `isPending`, `useFormStatus()` (from `react-dom`) lets nested submit buttons read parent form pending state, and React Compiler can auto-memoize renders when enabled."
+*/
+
+/*
+Q7. How do you test React components with React Testing Library (RTL)?
+- Difficulty: Easy / Medium
+- Short Interview Answer: "RTL encourages testing from the user's perspective rather than implementation details: `render(<Comp />)`, query elements by accessible roles (`screen.getByRole('button', { name: /save/i })`), simulate real clicks/typing with `userEvent`, mock `fetch`/MSW, and wait for async UI via `await screen.findByText(...)`."
+*/

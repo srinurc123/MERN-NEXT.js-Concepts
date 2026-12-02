@@ -12,6 +12,7 @@ Check off each file (`[x]`) once you have read it, run it with `node`, and solve
 - [ ] `how-nodejs-executes-js.js`
 - [ ] `installing-versions-and-running-node.js`
 - [ ] `nodejs-repl.js`
+- [ ] `worker-threads-and-cluster-overview.js`
 
 ## 02 - npm & Project Setup
 - [ ] `creating-project-and-npm-init.js`
@@ -36,6 +37,7 @@ Check off each file (`[x]`) once you have read it, run it with `node`, and solve
 - [ ] `util-module.js`
 - [ ] `process-module-overview.js`
 - [ ] `timers-module.js`
+- [ ] `fetch-and-abort-controller.js`
 
 ## 05 - Filesystem (`fs`)
 - [ ] `fs-overview-sync-vs-async.js`
@@ -95,6 +97,7 @@ Check off each file (`[x]`) once you have read it, run it with `node`, and solve
 - [ ] `async-error-handling.js`
 - [ ] `unhandled-rejections-and-common-errors.js`
 - [ ] `debugging-and-console-methods.js`
+- [ ] `memory-leaks-and-diagnostics.js`
 
 ## 14 - Practical Examples
 - [ ] `reading-and-writing-json-files.js`

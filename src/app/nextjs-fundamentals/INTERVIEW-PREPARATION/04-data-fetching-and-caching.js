@@ -5,8 +5,8 @@
 /*
 Q1. How did `fetch()` caching change in Next.js 15/16 compared to Next.js 14?
 - Difficulty: Medium
-- What interviewer expects: Next 14 cached `fetch()` by default (`force-cache`); Next 15/16 does NOT cache `fetch()` by default (`no-store`), and Next 16 uses `"use cache"` + `cacheLife` / `cacheTag` with `cacheComponents: true`.
-- Short Interview Answer: "In Next.js 14, `fetch()` cached by default. Starting in Next.js 15 and 16, `fetch()` is uncached by default to prevent accidental stale data. To cache in Next.js 16 (with Cache Components), we opt in with `'use cache'` and `cacheLife(...)` (or `{ cache: 'force-cache' }` / `{ next: { revalidate: 60 } }` in the classic model)."
+- What interviewer expects: Next 14 cached `fetch()` by default (`force-cache`); Next 15/16 uses `auto no cache` (uncached at request time in dev and dynamic routes), and Next 16 uses `"use cache"` + `cacheLife` / `cacheTag` with `cacheComponents: true`.
+- Short Interview Answer: "In Next.js 14, `fetch()` cached aggressively by default. Starting in Next.js 15/16, `fetch()` defaults to `auto no cache` (fresh per request on dynamic routes & dev; pass `cache: 'no-store'` to force dynamic even without request APIs). To cache intentionally in Next.js 16 Cache Components, we opt in with `'use cache'` and `cacheLife(...)`."
 */
 
 /*
@@ -18,7 +18,7 @@ Q2. Explain `revalidatePath`, `revalidateTag`, and Next.js 16's `updateTag`.
 /*
 Q3. What is Request Memoization vs Data Caching?
 - Difficulty: Medium
-- Short Interview Answer: "Request Memoization automatically deduplicates identical `GET` `fetch()` calls within a single render pass (for example, `generateMetadata` and `page.js` requesting the same post), while caching (`'use cache'`) persists results across multiple users and requests."
+- Short Interview Answer: "Request Memoization automatically deduplicates identical `GET` `fetch()` calls within a single render pass (for example, `generateMetadata` and `page.js` requesting the same post; for DB calls, wrap with `React.cache()`), while caching (`'use cache'`) persists results across multiple users and requests."
 */
 
 /*
