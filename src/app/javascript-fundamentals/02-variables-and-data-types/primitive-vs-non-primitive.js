@@ -101,7 +101,11 @@ function example1ValueVsReference() {
 
   // 1. Primitive immutability & copy by value
   let greeting = "hello";
-  greeting[0] = "H"; // Silently ignored (in non-strict mode); strings are immutable!
+  try {
+    greeting[0] = "H"; // Ignored in sloppy mode; throws TypeError in strict mode!
+  } catch (err) {
+    console.log("Strict mode mutation attempt threw:", err.name, "-", err.message);
+  }
   console.log("Immutable primitive string:", greeting); // still "hello"
 
   let score1 = 50;

@@ -67,7 +67,7 @@ null + 5;       // 5 (null -> 0)
 undefined + 5;  // NaN (undefined -> NaN)
 
 // Boolean coercion
-if ("hello") { /* runs because "hello" coerces to true */ }
+if ("hello") { // runs because "hello" coerces to true }
 !0;             // true
 */
 
