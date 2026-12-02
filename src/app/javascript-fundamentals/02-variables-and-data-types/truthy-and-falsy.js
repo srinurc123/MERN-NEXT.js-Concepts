@@ -67,8 +67,8 @@ checking `if (backpack)` isn't enough (the backpack exists!). You must check
 // ============================================================
 // E. SYNTAX
 // ============================================================
-if (value) { /* runs if truthy */ }
-if (!value) { /* runs if falsy */ }
+if (value) { // runs if truthy }
+if (!value) { // runs if falsy }
 
 Boolean(value)   // returns true or false
 !!value          // double NOT shorthand for Boolean(value)
