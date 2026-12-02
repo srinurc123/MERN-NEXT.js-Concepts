@@ -18,7 +18,9 @@ Every concept has its **own dedicated `.jsx` file** written in clear, simple Eng
 | **6. Performance Essentials** | [06-performance-essentials](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/react-fundamentals/06-performance-essentials) | `React.memo`, `useMemo`, `useCallback`, `React.lazy` & `<Suspense>` |
 | **7. Custom Hooks & Patterns** | [07-custom-hooks-and-patterns](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/react-fundamentals/07-custom-hooks-and-patterns) | Custom hooks (`useToggle`, `useDebounce`, `useFetch`), prop drilling vs composition/Context/Zustand, Error Boundaries |
 | **8. Routing & Real-World** | [08-routing-and-real-world-react](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/react-fundamentals/08-routing-and-real-world-react) | SPA routing (`Link` vs `<a>`), auth & protected routes, optimistic UI & pagination, common React bugs |
-| **9. Interview Prep** | [INTERVIEW-PREPARATION](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/react-fundamentals/INTERVIEW-PREPARATION) | 7 Q&A files, bug-finding puzzles, 8 machine coding challenges, real-world scenarios |
+| **9. Interview Prep** | [INTERVIEW-PREPARATION](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/react-fundamentals/INTERVIEW-PREPARATION) | 8 Q&A files, bug-finding puzzles, 8 machine coding challenges, real-world scenarios |
+
+See [PROGRESS-CHECKLIST.md](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/react-fundamentals/PROGRESS-CHECKLIST.md) for the standalone trackable checklist.
 
 ---
 
@@ -41,6 +43,7 @@ Every concept has its **own dedicated `.jsx` file** written in clear, simple Eng
 - [ ] `jsx-and-rules.jsx`
 - [ ] `components-and-folder-structure.jsx`
 - [ ] `rendering-and-re-rendering.jsx`
+- [ ] `react-fiber-and-reconciliation.jsx`
 
 ### 02 - Props & Rendering
 - [ ] `props-basics.jsx`
@@ -62,12 +65,14 @@ Every concept has its **own dedicated `.jsx` file** written in clear, simple Eng
 - [ ] `controlled-vs-uncontrolled-inputs.jsx`
 - [ ] `multi-field-forms-and-validation.jsx`
 - [ ] `preventing-default-and-bubbling.jsx`
+- [ ] `file-input-and-reusable-inputs.jsx`
 
 ### 05 - Data Fetching & Async
 - [ ] `fetching-data-in-useEffect.jsx`
 - [ ] `race-conditions-and-abort-controller.jsx`
 - [ ] `debounced-search-in-react.jsx`
 - [ ] `react-query-and-server-state-concepts.jsx`
+- [ ] `axios-and-crud-requests.jsx`
 
 ### 06 - Performance Essentials
 - [ ] `react-memo.jsx`
@@ -80,9 +85,12 @@ Every concept has its **own dedicated `.jsx` file** written in clear, simple Eng
 - [ ] `use-fetch-custom-hook.jsx`
 - [ ] `prop-drilling-vs-context-vs-state-libs.jsx`
 - [ ] `error-boundaries-basics.jsx`
+- [ ] `redux-toolkit-basics.jsx`
+- [ ] `react-portals.jsx`
 
 ### 08 - Routing & Real-World React
 - [ ] `client-side-routing-basics.jsx`
+- [ ] `react-router-guide.jsx`
 - [ ] `authentication-flow-in-react.jsx`
 - [ ] `optimistic-ui-and-pagination.jsx`
 - [ ] `common-react-bugs-and-debugging.jsx`
@@ -98,3 +106,4 @@ Every concept has its **own dedicated `.jsx` file** written in clear, simple Eng
 - [ ] `08-output-and-bug-finding-questions.jsx`
 - [ ] `09-react-machine-coding-challenges.jsx`
 - [ ] `10-real-world-react-scenarios.js`
+- [ ] `11-redux-router-portals-and-api-questions.js`
