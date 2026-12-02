@@ -41,8 +41,15 @@
  *   { returnDocument: "after" }                 // returns updated doc (or null if already taken!)
  * );
  *
- * // Safe Write Concern:
+ * // Safe Write & Read Concern:
  * await db.collection("payments").insertOne(doc, { writeConcern: { w: "majority", j: true } });
+ * await db.collection("payments").findOne({ _id }, { readConcern: { level: "majority" } });
+ *
+ * // Atomic Stock Deduction (zero transaction needed for 1 product doc!):
+ * await db.collection("products").updateOne(
+ *   { _id: productId, stock: { $gte: qty } },
+ *   { $inc: { stock: -qty } }
+ * );
  */
 
 // ============================================================

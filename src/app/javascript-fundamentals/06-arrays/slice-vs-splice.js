@@ -33,8 +33,8 @@ the most commonly confused pairs in JavaScript interviews!
      leaves the original array untouched and returns the NEW modified array!
 
 Memory trick:
-- `slice` has NO 'p' -> like slicing a piece of cake to put on a plate (original
-  cake remains intact, wait—actually think "s-L-ice = Leaves original alone").
+- `slice` ("s-L-ice = Leaves original alone") -> copies a portion onto a new plate
+  without changing the original array.
 - `splice` has a 'p' -> "Permanent mutation in-Place"!
 */
 
@@ -295,7 +295,7 @@ a) Use `slice` to get `[20, 30, 40]` without changing `nums`.
 b) Use `splice` to replace `30` with `300` and `350` in-place. What does `splice` return?
 Expected:
   a) `nums.slice(1, 4)` -> `[20, 30, 40]`
-  b) `nums.splice(2, 1, 300, 350)` -> returns `[30]`, `nums` becomes `[10, 20, 300, 350, 40]`.
+  b) `nums.splice(2, 1, 300, 350)` -> returns `[30]`, `nums` becomes `[10, 20, 300, 350, 40, 50]`.
 
 Question 2:
 Write a function `removeAtIndex(arr, idx)` that returns a NEW array with the item

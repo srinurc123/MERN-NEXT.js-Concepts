@@ -33,5 +33,28 @@ console.log("Q2 -> 5");
 Q3. Does `setTimeout(fn, 100)` guarantee `fn` runs at exactly 100ms?
 - Difficulty: Easy / Medium
 - What interviewer expects: 100ms is the MINIMUM wait; Call Stack + microtasks may delay it.
+- Common Mistake: Assuming `setTimeout(..., 0)` runs immediately in parallel like a separate thread.
 - Speakable Answer: "No—100ms is the minimum delay before the callback is queued. If the Call Stack is busy with heavy sync work or pending microtasks, `fn` waits until the stack and microtasks are clear."
+*/
+
+/*
+Q4. Output Puzzle: `new Promise` synchronous executor + `async/await` + `setTimeout`
+*/
+console.log("Q4 -> A");
+setTimeout(() => console.log("Q4 -> B (timeout)"), 0);
+async function runAsync() {
+  console.log("Q4 -> C (async start)");
+  await Promise.resolve();
+  console.log("Q4 -> D (after await)");
+}
+new Promise((resolve) => {
+  console.log("Q4 -> E (Promise executor)");
+  resolve();
+}).then(() => console.log("Q4 -> F (Promise.then)"));
+runAsync();
+console.log("Q4 -> G");
+/*
+- Expected Output: A, E, C, G, F, D, B
+- Why: Both `new Promise(...)` executor (`E`) and code BEFORE the first `await` (`C`) run synchronously!
+  Then `F` and `D` run in FIFO order from the Microtask Queue, and finally `B` runs from Macrotask Queue.
 */

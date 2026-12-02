@@ -33,3 +33,17 @@ Q4. What triggers a React component to re-render?
 - Common Mistake: Saying "prop changes trigger re-render by themselves" (props only change because the PARENT re-rendered!). Also, updating `useRef` does NOT re-render.
 - Speakable Answer: "A component re-renders when its own state updates (`useState`/`useReducer`), when its parent re-renders, or when a Context value it reads via `useContext` changes. React checks state updates with `Object.is()`, which is why mutating an object or array in place fails to trigger a re-render."
 */
+
+/*
+Q5. Explain the 3 Component Lifecycle phases (Mount, Update, Unmount) in functional components.
+- Difficulty: Easy
+- What interviewer expects: Mount -> initial render + `useEffect(..., [])`; Update -> state/prop change re-render + cleanup + `[dep]` effect; Unmount -> DOM removal + final cleanup.
+- Speakable Answer: "On Mount, React renders JSX and runs `useEffect(..., [])`. On Update (state/prop/context change), React re-renders, runs any previous effect's cleanup, and re-runs effects whose dependencies changed. On Unmount, React removes DOM nodes and runs final `useEffect` cleanup functions."
+*/
+
+/*
+Q6. What is Automatic Batching in React 18/19?
+- Difficulty: Easy / Medium
+- What interviewer expects: Grouping multiple `setState` calls—even inside `setTimeout`, Promises, and native events—into ONE re-render.
+- Speakable Answer: "In React 18+, multiple state updates inside event handlers, `setTimeout`, Promises, or native listeners are automatically grouped into a single re-render instead of re-rendering after every `setState` line."
+*/

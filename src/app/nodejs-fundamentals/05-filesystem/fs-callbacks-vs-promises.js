@@ -71,8 +71,9 @@ modernPromiseFlow();
 - Example 2 does the exact same workflow flatly with `await` and ONE `try/catch/finally`!
 
 9. EXPECTED OUTPUT
-2. fs/promises style read: Promise flow
+// Note: Since both operations run concurrently on Libuv's thread pool, line 1 or line 2 can finish first:
 1. Callback style read: Callback flow
+2. fs/promises style read: Promise flow
 
 10. HOW NODE.JS EXECUTES THIS
 Both run non-blockingly via Libuv; `fs/promises` simply wraps the completion in
@@ -80,7 +81,7 @@ Promises instead of invoking nested callbacks.
 
 11. COMMON MISTAKES
 - Mistake: Trying to `await fs.readFile(...)` from `"node:fs"` instead of `"node:fs/promises"`
-  (or `fs.promises.readFile`)—`fs.readFile` returns `undefined` if you pass no callback!
+  (or `fs.promises.readFile`)—`fs.readFile` throws `TypeError: The "cb" argument must be of type function`!
 
 12. WHEN TO USE IT IN REAL PROJECTS
 Always use `node:fs/promises` (or `fs.promises`) for new Node.js code—except

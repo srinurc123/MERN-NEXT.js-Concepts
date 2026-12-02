@@ -30,17 +30,20 @@ import React, { useState } from "react";
 
 // Example 1 & 2: Passing Arguments Safely + Keyboard & Input Events
 export function QuickNotes() {
-  const [notes, setNotes] = useState(["Buy milk", "Practice React"]);
+  const [notes, setNotes] = useState([
+    { id: 1, text: "Buy milk" },
+    { id: 2, text: "Practice React" },
+  ]);
   const [draft, setDraft] = useState("");
 
   function handleAddNote() {
     if (!draft.trim()) return;
-    setNotes((prev) => [...prev, draft.trim()]);
+    setNotes((prev) => [...prev, { id: Date.now(), text: draft.trim() }]);
     setDraft("");
   }
 
-  function handleDelete(indexToRemove) {
-    setNotes((prev) => prev.filter((_, idx) => idx !== indexToRemove));
+  function handleDelete(idToRemove) {
+    setNotes((prev) => prev.filter((item) => item.id !== idToRemove));
   }
 
   return (
@@ -56,13 +59,16 @@ export function QuickNotes() {
       <button onClick={handleAddNote}>Add</button>
 
       <ul>
-        {notes.map((note, idx) => (
-          <li key={`${note}-${idx}`}>
-            {note}
-            {/* Wrap in `() =>` so handleDelete only runs ON CLICK, not during render! */}
-            <button onClick={() => handleDelete(idx)}>Delete</button>
-          </li>
-        ))}
+        {notes.map((note) => {
+          const item = typeof note === "string" ? { id: note, text: note } : note;
+          return (
+            <li key={item.id}>
+              {item.text}
+              {/* Wrap in `() =>` so handleDelete only runs ON CLICK, not during render! */}
+              <button onClick={() => handleDelete(item.id)}>Delete</button>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

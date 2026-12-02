@@ -225,10 +225,9 @@ function commonMistakesAssignAndSpread() {
   const weirdSpread = { ..."hi" };
   console.log("Mistake 3 (`{ ...'hi' }`):", weirdSpread);
 
-  // Mistake 4: Using `&&` with a falsy non-boolean in conditional spread? No,
-  // in `{ ...(flag && { extra: 1 }) }`, if `flag` is `false`, `{ ...false }` is
-  // safely `{}`! Still, `flag ? { extra: 1 } : {}` is clearer for beginners
-  // because `0 && { extra: 1 }` evaluates to `0` (safe in `{ ...0 }`, risky in JSX!).
+  // Mistake 4: Prefer explicit ternary (`flag ? { extra: 1 } : {}`) over `&&` in conditional spreads:
+  // `{ ...(flag && { extra: 1 }) }` spreads `{}` safely when `flag` is false or `0`,
+  // whereas ternary is clearer and avoids `0 && ...` bugs if copied into React JSX!
   const includeTax = false;
   const invoice = {
     subtotal: 100,

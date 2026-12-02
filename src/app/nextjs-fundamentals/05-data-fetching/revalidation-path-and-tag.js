@@ -86,8 +86,10 @@ CMS webhooks (`POST /api/revalidate` calling `revalidateTag`), Server Actions
 creating/editing products, comments, or profiles.
 
 11. COMMON MISTAKES
-- Mistake 1: Calling `revalidateTag("posts")` with 1 argument in Next.js 16 when
-  using Cache Components—Next 16 expects a cacheLife profile as 2nd argument (`revalidateTag("posts", "max")`) or `updateTag("posts")` in Server Actions!
+- Mistake 1: Calling `revalidateTag("posts")` with 1 argument in Next.js 16—1-arg
+  `revalidateTag` is deprecated across all of Next.js 16! Pass a `cacheLife` profile
+  as 2nd argument (`revalidateTag("posts", "max")`, or `{ expire: 0 }` in Route Handlers)
+  or use `updateTag("posts")` inside Server Actions!
 - Mistake 2: Calling `revalidatePath` during render instead of inside a Server
   Action or Route Handler (throws error!).
 

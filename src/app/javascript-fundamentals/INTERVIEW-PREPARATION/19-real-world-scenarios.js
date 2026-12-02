@@ -51,3 +51,19 @@ loadDashboardSafe(
   async () => ({ name: "Asha" }),
   async () => { throw new Error("Analytics timeout"); }
 ).then((uiState) => console.log("Scenario 3 safe state:", uiState));
+
+/*
+Scenario 5: Where should you store JWT/session tokens in a browser app—`localStorage`
+or `HttpOnly` Cookie—and what attacks does each expose?
+- Difficulty: Medium
+- What interviewer expects: XSS (`localStorage` readable by injected JS) vs CSRF (`HttpOnly` cookies sent automatically -> mitigate with `SameSite=Lax/Strict`).
+- Speakable Answer: "Storing auth tokens in `localStorage` lets any XSS script steal them via `localStorage.getItem()`. Putting session tokens in an `HttpOnly; Secure; SameSite=Lax` cookie keeps JavaScript from reading the token (protecting against XSS token theft), while `SameSite` and CSRF checks prevent cross-site forged requests."
+*/
+
+/*
+Scenario 6: A React component updates state inside an async `fetch` or `setInterval`
+inside `useEffect`, causing stale values or memory leaks after unmount. How do you fix it?
+- Difficulty: Medium
+- What interviewer expects: Functional updater (`setCount(c => c + 1)`) + `useEffect` cleanup (`clearInterval` / `controller.abort()`).
+- Speakable Answer: "For stale interval values caused by closures capturing the initial state, I switch to a functional state updater (`setCount(c => c + 1)`). And I always return a cleanup function from `useEffect` to clear timers, remove window event listeners, or call `AbortController.abort()` so unmounted components don't leak memory or set stale state."
+*/

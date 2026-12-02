@@ -31,3 +31,10 @@ Q4. What is "Lifting State Up" and "Single Source of Truth"?
 - What interviewer expects: Moving shared state to the closest common parent instead of syncing duplicates.
 - Speakable Answer: "When two sibling components need to stay in sync—like a search bar and a filtered list—we move the shared state up to their closest common parent and pass the state value and updater callback down as props so there's one single source of truth."
 */
+
+/*
+Q5. Why is copying a prop into `useState(props.initialValue)` often a bug, and how can `key` fix resetting state?
+- Difficulty: Medium
+- What interviewer expects: `useState` initial value only runs on mount; changing `key` forces clean remount without `useEffect`.
+- Speakable Answer: "`useState(props.value)` only uses `props.value` on initial mount—if the parent later passes a new prop, child state stays stale! Instead, either derive directly from props, lift state up, or pass a changing `key` (like `<ProfileForm key={userId} />`) so React cleanly resets all child state without needing a `useEffect`."
+*/

@@ -41,6 +41,30 @@
 8. `layout.js` vs `template.js`:
    `layout.js` persists across child route navigations and preserves React state/scroll;
    `template.js` creates a brand-new instance and re-mounts state/effects on every navigation.
+
+9. App Router vs Pages Router:
+   App Router (`app/`) uses React Server Components by default, nested `layout.js`/
+   `loading.js`/`error.js`, streaming `<Suspense>`, and Server Actions; Pages Router (`pages/`)
+   renders Client-hydrated pages with `getServerSideProps`/`getStaticProps` and `next/router`.
+
+10. `revalidatePath` vs `revalidateTag` vs `updateTag`:
+    `revalidatePath("/posts")` purges a specific URL route. `revalidateTag("posts", "max")`
+    invalidates every cache entry tagged `"posts"` using stale-while-revalidate (works in Route
+    Handlers & Server Actions). `updateTag("posts")` (Server Actions only) expires immediately
+    for read-your-own-writes UI updates.
+
+11. `loading.js` vs `<Suspense>`:
+    `loading.js` wraps an entire route segment (`page.js`) automatically. `<Suspense>` gives
+    fine-grained streaming around individual slow widgets inside a page so the rest renders fast.
+
+12. `NextResponse.redirect()` vs `NextResponse.rewrite()`:
+    `redirect()` sends a 307/308 response and changes the browser URL bar; `rewrite()` proxies
+    internally to another route while keeping the original URL in the browser bar.
+
+13. `proxy.js` (`middleware.js`) vs Server Data/DAL Auth Checks:
+    `proxy.js` runs before rendering for fast optimistic redirects (cookie presence check),
+    whereas true authorization and DB permission verification belong inside Server Components,
+    Server Actions, and Route Handlers right next to the data.
 */
 
-console.log("All 8 Next.js difference pairs covered cleanly.");
+console.log("All 13 Next.js difference pairs covered cleanly.");

@@ -74,6 +74,10 @@ J. IMPORTANT INTERVIEW POINTS
    Because a new function reference is created on every Parent render (`prevFn !== nextFn`)!
 3. Often you don't even need `React.memo` if you move state down into the child or
    use `children` composition!
+4. **React 19 Compiler note (`babel-plugin-react-compiler`)**: When enabled in modern
+   React 19 / Next 16 apps, the compiler automatically memoizes components and hooks
+   at build time—reducing manual `React.memo`/`useMemo`/`useCallback` boilerplate,
+   though interviews still test how manual memoization and reference equality work!
 
 K. QUICK REVISION
 - `React.memo` skips child re-renders when props are shallowly unchanged.

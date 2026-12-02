@@ -114,8 +114,14 @@ async function runAll21Problems() {
     if (req.method === "POST" && pathname === "/echo") {
       const chunks = [];
       for await (const c of req) chunks.push(c);
-      res.statusCode = 201;
-      return res.end(Buffer.concat(chunks).toString("utf8") || "{}");
+      try {
+        const parsed = JSON.parse(Buffer.concat(chunks).toString("utf8") || "{}");
+        res.statusCode = 201;
+        return res.end(JSON.stringify(parsed));
+      } catch {
+        res.statusCode = 400;
+        return res.end(JSON.stringify({ error: "Invalid JSON" }));
+      }
     }
     res.statusCode = 404;
     return res.end(JSON.stringify({ error: "Not found" }));
@@ -167,6 +173,25 @@ async function runAll21Problems() {
     }
   }
   await safeDivideFileCount(0);
+
+  // 22. Bounded Concurrency Batch Runner (Avoids `EMFILE: too many open files`)
+  async function runInBatches(items, limit, worker) {
+    const out = [];
+    for (let i = 0; i < items.length; i += limit) {
+      out.push(...(await Promise.all(items.slice(i, i + limit).map(worker))));
+    }
+    return out;
+  }
+  console.log("22. Batched squares:", await runInBatches([1, 2, 3, 4, 5], 2, async (n) => n * n));
+
+  // 23. Promise with Timeout Wrapper (`withTimeout`)
+  async function withTimeout(promise, ms) {
+    const timeout = new Promise((_, reject) =>
+      setTimeout(() => reject(new Error(`Timed out after ${ms}ms`)), ms).unref?.()
+    );
+    return Promise.race([promise, timeout]);
+  }
+  console.log("23. withTimeout:", await withTimeout(Promise.resolve("Done"), 100));
 
   // Cleanup temp directory
   delete require.cache[require.resolve(helperModPath)];

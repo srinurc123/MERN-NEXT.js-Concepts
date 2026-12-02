@@ -63,7 +63,10 @@ function unwind(docs, field, preserveEmpty = false) {
   for (const doc of docs) {
     const arr = doc[field];
     if (!Array.isArray(arr) || arr.length === 0) {
-      if (preserveEmpty) out.push({ ...doc, [field]: undefined });
+      if (preserveEmpty) {
+        const { [field]: _omitted, ...rest } = doc;
+        out.push(rest);
+      }
       continue;
     }
     for (const el of arr) {

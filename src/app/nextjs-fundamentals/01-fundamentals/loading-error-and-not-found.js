@@ -8,7 +8,8 @@ Next.js App Router automatically wires React `<Suspense>` and Error Boundaries
 for you using 3 special files inside any route folder:
 - `loading.js`: Instant fallback UI (skeleton/spinner) shown while `page.js` is loading/streaming.
 - `error.js`: Must be a `"use client"` component! Catches runtime errors in that
-  route segment and receives `{ error, reset }` to retry without crashing the whole app.
+  route segment and receives `{ error, retry, reset }` (`retry()` in Next.js 16 re-fetches &
+  re-renders Server Components; `error.digest` correlates masked prod errors with server logs).
 - `not-found.js`: Custom 404 UI rendered when `notFound()` is called or no route matches.
 
 3. WHY DO WE NEED IT?
@@ -41,12 +42,12 @@ export function ProductsLoading() {
 }
 
 // Example 2: Route Error Boundary (`app/products/error.js` — MUST have `"use client"`)
-export function ProductsError({ error, reset }) {
+export function ProductsError({ error, retry, reset }) {
   return (
     <div role="alert">
       <h2>Something went wrong loading products!</h2>
-      <p>{error?.message}</p>
-      <button onClick={() => reset()}>Try Again</button>
+      <p>{error?.message || `Error digest: ${error?.digest ?? "unknown"}`}</p>
+      <button onClick={() => (retry ? retry() : reset())}>Try Again</button>
     </div>
   );
 }

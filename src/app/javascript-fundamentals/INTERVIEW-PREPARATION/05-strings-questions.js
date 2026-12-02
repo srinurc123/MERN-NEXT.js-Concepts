@@ -11,7 +11,14 @@ Q1. Are JavaScript strings mutable or immutable? What happens when you do `str[0
 - Speakable Answer: "Strings in JavaScript are immutable primitives. Doing `str[0] = 'X'` fails silently (or throws TypeError in strict mode), and methods like `.trim()`, `.replace()`, or `.toUpperCase()` always return a brand-new string without changing the original."
 */
 let word = "hello";
-try { "use strict"; word[0] = "H"; } catch (e) { console.log("Q1 strict mutation:", e.name); }
+try {
+  (() => {
+    "use strict";
+    word[0] = "H"; // throws TypeError only when executed inside strict scope
+  })();
+} catch (e) {
+  console.log("Q1 strict mutation:", e.name);
+}
 console.log("Q1 still:", word, "| New:", "H" + word.slice(1));
 
 /*
@@ -21,7 +28,7 @@ Q2. What is the difference between `slice` and `substring` on strings?
 - Common Mistake: Passing negative index to `substring(-3)` expecting the last 3 chars (`substring` treats negatives as `0`!).
 - Speakable Answer: "Both extract part of a string, but `slice(start, end)` accepts negative indices to count from the end (like `str.slice(-3)`), whereas `substring` treats negative numbers as `0` and automatically swaps arguments if `start > end`. In practice, `slice` is much more predictable."
 */
-console.log("Q2 -> slice(-3):", "JavaScript".slice(-6), "| substring(4, 0):", "JavaScript".substring(4, 0));
+console.log("Q2 -> slice(-6):", "JavaScript".slice(-6), "| substring(4, 0):", "JavaScript".substring(4, 0));
 
 /*
 Q3. What is the difference between `replace()` and `replaceAll()`?

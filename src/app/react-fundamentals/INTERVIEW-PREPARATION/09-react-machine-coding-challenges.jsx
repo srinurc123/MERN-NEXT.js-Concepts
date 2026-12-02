@@ -106,8 +106,9 @@ export function DebouncedSearchFilter({ items = ["React", "Redux", "Next.js", "N
 // 4. Tabs Component (Tests: active index/id state + accessibility)
 // ------------------------------------------------------------
 export function Tabs({ tabs = [{ id: "info", label: "Info", content: "Details" }] }) {
-  const [activeId, setActiveId] = useState(tabs[0]?.id);
-  const currentTab = tabs.find((t) => t.id === activeId);
+  const [selectedId, setSelectedId] = useState(tabs[0]?.id);
+  const currentTab = tabs.find((t) => t.id === selectedId) ?? tabs[0];
+  const activeId = currentTab?.id;
 
   return (
     <div>
@@ -115,15 +116,21 @@ export function Tabs({ tabs = [{ id: "info", label: "Info", content: "Details" }
         {tabs.map((tab) => (
           <button
             key={tab.id}
+            id={`tab-${tab.id}`}
             role="tab"
             aria-selected={tab.id === activeId}
-            onClick={() => setActiveId(tab.id)}
+            aria-controls={`panel-${tab.id}`}
+            onClick={() => setSelectedId(tab.id)}
           >
             {tab.label}
           </button>
         ))}
       </div>
-      <div role="tabpanel">{currentTab?.content}</div>
+      {currentTab && (
+        <div role="tabpanel" id={`panel-${currentTab.id}`} aria-labelledby={`tab-${currentTab.id}`}>
+          {currentTab.content}
+        </div>
+      )}
     </div>
   );
 }
@@ -182,14 +189,16 @@ export function AccessibleModal({ isOpen, onClose, children }) {
 export function SimplePaginator({ items = [], perPage = 5 }) {
   const [page, setPage] = useState(1);
   const totalPages = Math.max(1, Math.ceil(items.length / perPage));
-  const slice = items.slice((page - 1) * perPage, page * perPage);
+  const safePage = Math.min(page, totalPages);
+  const start = (safePage - 1) * perPage;
+  const slice = items.slice(start, start + perPage);
 
   return (
     <div>
-      <ul>{slice.map((item, idx) => <li key={`${item}-${idx}`}>{item}</li>)}</ul>
-      <button disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>Prev</button>
-      <span>{page} / {totalPages}</span>
-      <button disabled={page >= totalPages} onClick={() => setPage((p) => p + 1)}>Next</button>
+      <ul>{slice.map((item, idx) => <li key={item?.id ?? `${start + idx}`}>{String(item?.label ?? item)}</li>)}</ul>
+      <button disabled={safePage <= 1} onClick={() => setPage(safePage - 1)}>Prev</button>
+      <span>{safePage} / {totalPages}</span>
+      <button disabled={safePage >= totalPages} onClick={() => setPage(safePage + 1)}>Next</button>
     </div>
   );
 }
@@ -198,10 +207,13 @@ export function SimplePaginator({ items = [], perPage = 5 }) {
 // 8. Custom `useFetch` Hook with AbortController (Tests: async + cleanup)
 // ------------------------------------------------------------
 export function useSimpleFetch(url) {
-  const [state, setState] = useState({ data: null, loading: true, error: null });
+  const [state, setState] = useState({ data: null, loading: Boolean(url), error: null });
 
   useEffect(() => {
-    if (!url) return;
+    if (!url) {
+      setState({ data: null, loading: false, error: null });
+      return;
+    }
     const controller = new AbortController();
     setState({ data: null, loading: true, error: null });
 
@@ -221,4 +233,50 @@ export function useSimpleFetch(url) {
   }, [url]);
 
   return state;
+}
+
+// ------------------------------------------------------------
+// 9. Stopwatch with Start, Pause & Reset (Tests: setInterval + cleanup)
+// ------------------------------------------------------------
+export function Stopwatch() {
+  const [seconds, setSeconds] = useState(0);
+  const [running, setRunning] = useState(false);
+
+  useEffect(() => {
+    if (!running) return;
+    const id = setInterval(() => setSeconds((s) => s + 1), 1000);
+    return () => clearInterval(id);
+  }, [running]);
+
+  return (
+    <div>
+      <p>Elapsed: {seconds}s</p>
+      <button onClick={() => setRunning((r) => !r)}>{running ? "Pause" : "Start"}</button>
+      <button onClick={() => { setRunning(false); setSeconds(0); }}>Reset</button>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------
+// 10. Dropdown with Click-Outside to Close (Tests: useRef + contains + cleanup)
+// ------------------------------------------------------------
+export function DropdownMenu({ options = ["Profile", "Settings", "Logout"] }) {
+  const [open, setOpen] = useState(false);
+  const boxRef = React.useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const handleOutside = (e) => {
+      if (boxRef.current && !boxRef.current.contains(e.target)) setOpen(false);
+    };
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, [open]);
+
+  return (
+    <div ref={boxRef}>
+      <button aria-expanded={open} onClick={() => setOpen((o) => !o)}>Menu</button>
+      {open && <ul>{options.map((opt) => <li key={opt}>{opt}</li>)}</ul>}
+    </div>
+  );
 }

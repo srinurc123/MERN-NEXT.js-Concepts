@@ -74,7 +74,7 @@ runLargeFilePipelineDemo();
   and returns a Promise that cleans up all streams if any step errors.
 
 9. EXPECTED OUTPUT
-1. Copied via pipe() -> bytes: 100000
+1. Copied via pipe() -> bytes: 104000
 2. Compressed via pipeline() -> .gz bytes: <small compressed size>
 
 10. HOW NODE.JS EXECUTES THIS

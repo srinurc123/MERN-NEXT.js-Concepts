@@ -30,9 +30,8 @@ Route Handler = Public drive-thru window (`GET`/`POST /api/feedback`) usable by 
 // ============================================================
 "use client";
 import React, { useActionState } from "react";
-import { NextResponse } from "next/server";
 
-// Pattern A: Form with Server Action + `useActionState`
+// Pattern A: Form with Server Action + `useActionState` (in real Next.js apps, keep server action in `app/actions.js`!)
 async function submitFeedbackAction(_prevState, formData) {
   const message = String(formData.get("message") ?? "").trim();
   if (message.length < 5) {
@@ -61,9 +60,11 @@ export function FeedbackFormWithActionState() {
   );
 }
 
-// Pattern B: Equivalent API Route Handler (`app/api/feedback/route.js`)
+/*
+// Pattern B: Separate Server-Only API Route Handler (`app/api/feedback/route.js` — never inside a `"use client"` file!)
+import { NextResponse } from "next/server";
 const feedbackList = [];
-export async function feedbackPOST(request) {
+export async function POST(request) {
   const body = await request.json().catch(() => null);
   const msg = body?.message?.trim();
   if (!msg || msg.length < 5) {
@@ -73,6 +74,7 @@ export async function feedbackPOST(request) {
   feedbackList.push(entry);
   return NextResponse.json(entry, { status: 201 });
 }
+*/
 
 /*
 8. STEP-BY-STEP CODE EXPLANATION

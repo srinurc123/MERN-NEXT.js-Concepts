@@ -1,7 +1,7 @@
 # 04 — Next.js App Router (v16) Syllabus (`src/app/nextjs-fundamentals/`)
 
 - **Root Documentation**: [README.md](../nextjs-fundamentals/README.md) | [PROGRESS-CHECKLIST.md](../nextjs-fundamentals/PROGRESS-CHECKLIST.md)
-- **Totals**: 13 Concept Modules (**47** `.js` concept files) + **10** Interview Preparation files (**50** interview items; **59** files total).
+- **Totals**: 13 Concept Modules (**49** `.js` concept files) + **10** Interview Preparation files (**60** interview items; **61** files total).
 
 ---
 
@@ -15,8 +15,9 @@
 - `loading-error-and-not-found.js` — `loading.js`, `error.js`, `global-error.js`, `not-found.js`
 - `route-groups-and-private-folders.js` — `(group)` & `_private` conventions
 
-### `02-routing/` (5 files)
+### `02-routing/` (6 files)
 - `nested-and-dynamic-routes.js` — Nested segments & async `await params`
+- `generate-static-params.js` — Build-time `[slug]` static generation & `dynamicParams`
 - `catch-all-routes.js` — `[...slug]` vs `[[...slug]]`
 - `link-and-navigation-hooks.js` — `<Link>`, `useRouter`, `usePathname`, `useSearchParams`
 - `redirects-and-not-found.js` — Server `redirect()`, `permanentRedirect()`, `notFound()`
@@ -35,12 +36,13 @@
 - `server-vs-client-components.js` — Side-by-side comparison & split points
 - `composition-and-serialization.js` — Passing Server Components via `children` & serializable props
 
-### `05-data-fetching/` (5 files)
+### `05-data-fetching/` (6 files)
 - `fetching-in-server-vs-client.js` — Server Components vs browser fetching
-- `fetch-caching-and-use-cache.js` — Uncached default `fetch()`, memoization & `"use cache"`
+- `fetch-caching-and-use-cache.js` — `auto no cache` default `fetch()`, memoization & `"use cache"`
 - `revalidation-path-and-tag.js` — `cacheLife`, `cacheTag`, `revalidateTag`, `updateTag`, `revalidatePath`
 - `parallel-vs-sequential-fetching.js` — `Promise.all` avoiding waterfalls
 - `dynamic-data-and-error-handling.js` — Safe error handling & fallbacks
+- `react-cache-and-data-security.js` — `React.cache()` DB deduplication & safe DTO sanitization
 
 ### `06-route-handlers/` (3 files)
 - `route-handlers-basics.js` — `route.js` `GET`/`POST`, `NextResponse`
@@ -82,14 +84,14 @@
 
 ---
 
-## Interview Preparation (`INTERVIEW-PREPARATION/`, 10 files, 50 items)
+## Interview Preparation (`INTERVIEW-PREPARATION/`, 10 files, 60 items)
 - `01-nextjs-fundamentals-and-routing.js` (4)
 - `02-rendering-csr-ssr-ssg-isr.js` (4)
 - `03-server-vs-client-components.js` (3)
 - `04-data-fetching-and-caching.js` (4)
 - `05-route-handlers-and-server-actions.js` (4)
 - `06-built-in-features-auth-and-deployment.js` (5)
-- `07-difference-questions.js` (8 comparisons)
-- `08-debugging-and-hydration-questions.js` (5 debugging cases)
+- `07-difference-questions.js` (13 comparisons)
+- `08-debugging-and-hydration-questions.js` (10 debugging cases)
 - `09-practical-coding-problems.js` (9 App Router tasks)
 - `10-real-world-scenarios.js` (4)

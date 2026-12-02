@@ -37,14 +37,26 @@ function sendJson(res, status, data) {
   res.end(JSON.stringify(data));
 }
 
-async function readJson(req) {
+async function readJson(req, maxBytes = 1024 * 64) {
   const chunks = [];
-  for await (const chunk of req) chunks.push(chunk); // Modern clean stream reading!
+  let total = 0;
+  for await (const chunk of req) {
+    total += chunk.length;
+    if (total > maxBytes) throw new Error("Payload too large");
+    chunks.push(chunk);
+  }
   return chunks.length ? JSON.parse(Buffer.concat(chunks).toString()) : {};
 }
 
 const server = http.createServer(async (req, res) => {
   const { pathname } = new URL(req.url, "http://localhost");
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
+
+  if (req.method === "OPTIONS") {
+    res.writeHead(204);
+    return res.end();
+  }
 
   try {
     if (req.method === "GET" && pathname === "/") {
@@ -52,6 +64,12 @@ const server = http.createServer(async (req, res) => {
     }
     if (req.method === "GET" && pathname === "/api/books") {
       return sendJson(res, 200, { books });
+    }
+    // Dynamic route param: GET /api/books/:id
+    const idMatch = req.method === "GET" && pathname.match(/^\/api\/books\/(\d+)$/);
+    if (idMatch) {
+      const book = books.find((b) => b.id === Number(idMatch[1]));
+      return book ? sendJson(res, 200, book) : sendJson(res, 404, { error: "Book not found" });
     }
     if (req.method === "POST" && pathname === "/api/books") {
       const body = await readJson(req);

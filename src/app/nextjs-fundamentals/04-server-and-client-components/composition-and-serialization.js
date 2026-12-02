@@ -7,8 +7,8 @@
 Two essential rules when mixing Server and Client Components:
 1. **Serialization Rule**: Props passed from a Server Component to a Client
    Component MUST be **serializable** across the network (strings, numbers, booleans,
-   plain objects/arrays, Dates)—you CANNOT pass functions (except Server Actions!),
-   class instances, or Maps/Sets directly as props!
+   plain objects/arrays, Dates, Maps, Sets)—you CANNOT pass functions (except Server Actions!),
+   class instances, Symbols, WeakMaps, or `URL` objects directly as props!
 2. **Composition Pattern (`children`)**: A Client Component CANNOT `import` a
    Server Component directly (importing it turns it into a Client Component!).
    INSTEAD, pass the Server Component via `children` (or JSX prop) from a Server Parent!
@@ -41,7 +41,7 @@ import React from "react";
 // Example 1: Passing Serializable Props Safely (Server -> Client)
 export function ServerToClientPropsExample() {
   const user = { id: 1, name: "Asha", roles: ["editor"] }; // Plain JSON-serializable object!
-  // WRONG: passing `formatName={() => ...}` or `new Map()` to a Client Component throws!
+  // WRONG: passing `formatName={() => ...}` or `new URL(...)` to a Client Component throws!
   return { user };
 }
 

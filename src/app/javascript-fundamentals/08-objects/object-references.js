@@ -174,9 +174,6 @@ function exampleRealWorldSideEffects() {
  * Original cart (untouched by immutable helper): { userId: 'u1', items: [ 'Keyboard' ], total: 50 }
  * New cart (new reference): { userId: 'u1', items: [ 'Keyboard', 'Mouse' ], total: 75 }
  * Did reference change? (cart !== nextCartSafe): true
- * Original cart AFTER mutating helper: { userId: 'u1', items: [ 'Keyboard', 'Mouse' ... ] }
- * (Wait: let's trace carefully! `nextCartSafe` didn't mutate `cart`, so `cart` had ['Keyboard'].
- *  Then `addItemMutating(cart, "USB Cable", 10)` mutated `cart` to ['Keyboard', 'USB Cable'], total: 60!)
  * Original cart AFTER mutating helper: { userId: 'u1', items: [ 'Keyboard', 'USB Cable' ], total: 60 }
  * Did reference change? (cart !== sameRefResult): false
  */

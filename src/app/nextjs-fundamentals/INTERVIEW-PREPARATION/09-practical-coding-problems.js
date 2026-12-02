@@ -81,16 +81,16 @@ export async function createFeedbackServerAction(_prevState, formData) {
 }
 
 // ------------------------------------------------------------
-// 7. Loading & Error State Boundary (`loading.js` & `error.js` pattern)
+// 7. Loading & Error State Boundary (`loading.js` & `error.js` — note `"use client"` required on `error.js`!)
 // ------------------------------------------------------------
 export function RouteLoadingSkeleton() {
   return <p aria-busy="true">Loading data...</p>;
 }
-export function RouteErrorFallback({ error, reset }) {
+export function RouteErrorFallback({ error, retry, reset }) {
   return (
     <div role="alert">
-      <p>Error: {error?.message}</p>
-      <button onClick={() => reset()}>Retry</button>
+      <p>Error: {error?.message || `Digest: ${error?.digest ?? "n/a"}`}</p>
+      <button onClick={() => (retry ? retry() : reset())}>Retry</button>
     </div>
   );
 }

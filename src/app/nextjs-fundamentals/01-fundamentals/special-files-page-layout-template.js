@@ -79,8 +79,8 @@ Renders `<DashboardLayout><AnimatedPageTemplate><DashboardHomePage /></AnimatedP
 12. INTERVIEW POINTS
 1. `layout.js` vs `template.js`: `layout.js` persists across child route navigations
    and preserves state; `template.js` re-mounts on every navigation and resets state/effects.
-2. What order do `layout.js`, `template.js`, and `page.js` nest?
-   `Layout` -> `Template` -> `Page`.
+2. What order do special route files nest inside a segment?
+   `Layout` -> `Template` -> `Error` -> `Loading` -> `NotFound` -> `Page`.
 
 13. QUICK REVISION
 - `page.js` makes a route segment publicly accessible.

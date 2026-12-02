@@ -69,13 +69,19 @@ const questions = [
     id: 11,
     question: "Why does `.skip(100000).limit(20)` get slow, and what should you use instead?",
     answer:
-      "MongoDB still scans and discards all 100,000 skipped entries before returning 20. Instead, use cursor/keyset pagination (`{ _id: { $lt: lastSeenId } }.sort({ _id: -1 }).limit(20)`), which jumps directly via an index in O(log n).",
+      "MongoDB still scans and discards all 100,000 skipped entries before returning 20. Instead, use cursor/keyset pagination (`db.orders.find({ _id: { $lt: lastSeenId } }).sort({ _id: -1 }).limit(20)`), which jumps directly via an index in O(log n).",
   },
   {
     id: 12,
     question: "What happens if you write `.find().limit(5).sort({ createdAt: -1 })`?",
     answer:
       "MongoDB ALWAYS applies `.sort()` BEFORE `.limit()`, regardless of chaining order—so you still get the newest 5 documents.",
+  },
+  {
+    id: 13,
+    question: "How do `$[]` and `arrayFilters` (`$[elem]`) differ from positional `$`?",
+    answer:
+      "Positional `$` updates ONLY the first matching array element. `$[]` updates ALL elements in the array, while `$[elem]` combined with `arrayFilters: [{ 'elem.qty': { $gt: 2 } }]` updates ALL elements matching a condition.",
   },
 ];
 

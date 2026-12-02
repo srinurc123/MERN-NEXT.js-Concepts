@@ -29,7 +29,7 @@ const ThemeContext = createContext("light");
 // ============================================================
 // F. EXAMPLES
 // ============================================================
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useCallback, useContext, useMemo, useState } from "react";
 
 // 1. Create Context + Custom Hook wrapper (recommended real-world pattern!)
 const AuthContext = createContext(null);
@@ -37,12 +37,15 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [user, setUser] = useState({ name: "Asha", role: "admin" });
 
-  function logout() {
+  const logout = useCallback(() => {
     setUser(null);
-  }
+  }, []);
+
+  // Memoize Provider value so unrelated Provider re-renders don't re-render every consumer!
+  const value = useMemo(() => ({ user, logout }), [user, logout]);
 
   return (
-    <AuthContext.Provider value={{ user, logout }}>
+    <AuthContext.Provider value={value}>
       {children}
     </AuthContext.Provider>
   );

@@ -29,7 +29,7 @@ import React, { useCallback, useEffect, useState } from "react";
 
 export function useFetch(url) {
   const [data, setData] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(Boolean(url));
   const [error, setError] = useState(null);
   const [reloadTick, setReloadTick] = useState(0);
 
@@ -38,7 +38,10 @@ export function useFetch(url) {
   }, []);
 
   useEffect(() => {
-    if (!url) return;
+    if (!url) {
+      setIsLoading(false);
+      return;
+    }
     const controller = new AbortController();
 
     async function runFetch() {

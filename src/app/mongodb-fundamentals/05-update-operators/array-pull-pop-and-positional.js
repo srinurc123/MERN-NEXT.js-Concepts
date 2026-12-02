@@ -76,6 +76,18 @@ cart.tags = cart.tags.filter((t) => !["legacy", "temp"].includes(t));
 cart.tags.pop(); // simulates $pop: 1 (or shift() for $pop: -1)
 console.log("Example 3 (Remaining tags):", cart.tags);
 
+// Example 4: `$[]` (all elements) vs `$[elem]` with `arrayFilters`
+// mongosh: db.carts.updateOne({ userId: "u1" }, { $inc: { "items.$[].price": 10 } }); // ALL elements
+// mongosh: db.carts.updateOne(
+//   { userId: "u1" },
+//   { $set: { "items.$[elem].discounted": true } },
+//   { arrayFilters: [{ "elem.qty": { $gte: 2 } }] } // ONLY matching elements!
+// );
+cart.items.forEach((item) => {
+  if (item.qty >= 2) item.discounted = true;
+});
+console.log("Example 4 (arrayFilters $[elem] simulation):", cart.items);
+
 /*
  * ============================================================
  * 8. STEP-BY-STEP CODE EXPLANATION

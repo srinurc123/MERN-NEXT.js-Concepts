@@ -174,7 +174,7 @@ function commonMistakesDemo() {
   // Mistake 3: Accidental special `$` replacement patterns (like `$$`, `$&`, `$1`)
   // In the replacement string, `"$1"` or `"$$"` have special meaning!
   const priceTag = "Total: PRICE";
-  console.log("Mistake 3 (literal '$100' loses one $):", priceTag.replace("PRICE", "$$100")); // "$100"
+  console.log("Mistake 3 (escaped '$$100' -> literal '$100'):", priceTag.replace("PRICE", "$$100")); // "Total: $100"
   // Tip: When replacing with untrusted user text that might contain `$$` or `$&`,
   // pass a function `() => userText` so `$` patterns are NEVER interpreted!
   const userText = "$& costs $$50";

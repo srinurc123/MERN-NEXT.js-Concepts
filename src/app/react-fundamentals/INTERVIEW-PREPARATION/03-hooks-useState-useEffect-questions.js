@@ -18,10 +18,10 @@ Q2. Explain `useEffect`'s dependency array options (`[]`, `[dep]`, omitted) and 
 */
 
 /*
-Q3. Why does `useEffect` run twice on mount in development mode (React 18/19)?
+Q3. Why do components & `useEffect` run twice on mount in development mode (React 18/19)?
 - Difficulty: Medium
-- What interviewer expects: `<React.StrictMode>` dev-only check for missing cleanups.
-- Speakable Answer: "In development, React Strict Mode intentionally mounts, runs cleanup, and mounts components a second time to catch side effects that forgot cleanup (like unclosed WebSockets or missing `AbortController`). It only happens in development, not in production."
+- What interviewer expects: `<React.StrictMode>` dev-only double invocation of render, state updaters, and effects.
+- Speakable Answer: "In development, React Strict Mode intentionally double-invokes component render bodies, `useState` updaters/initializers, and `useEffect` mount/cleanup cycles to catch impure renders and missing cleanups (like unclosed timers or missing `AbortController`). It never happens in production builds."
 */
 
 /*

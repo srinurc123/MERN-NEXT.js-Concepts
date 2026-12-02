@@ -107,7 +107,7 @@ closeClientCleanly({ async close() { /* closes pool sockets */ } });
  * ============================================================
  * 11. COMMON MISTAKES
  * ============================================================
- * - Sending `res.status(500).json({ error: err.message })` directly to users (exposes DB internals!).
+ * - Returning raw `err.message` in HTTP `500` responses directly to users (exposes DB internals!).
  * - Closing `client.close()` inside a single HTTP route instead of only on server shutdown (`SIGTERM`/`SIGINT`).
  * - Failing to configure MongoDB Atlas Network Access / connection timeouts (`serverSelectionTimeoutMS`).
  *

@@ -10,8 +10,6 @@ Every concept has its **own dedicated, runnable `.js` file** written in clear, s
 - Common mistakes (incorrect vs. correct)
 - Interview points, quick revision, and practice questions
 
-> **Note on `Variables.js`:** [Variables.js](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/Variables.js) is the original React component imported by `src/app/page.tsx` and is preserved intact so the Next.js app continues working.
-
 ---
 
 ## Recommended Learning Order & Roadmap
@@ -26,7 +24,7 @@ Follow the folders in order (`01` → `17`), then practice `INTERVIEW-PREPARATIO
 | **4. Under the Hood** | [09-scope-and-hoisting](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/09-scope-and-hoisting), [10-closures](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/10-closures), [11-this-and-oop](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/11-this-and-oop) | Scope chain, TDZ, closures, `this`, `call`/`apply`/`bind`, prototypes, classes |
 | **5. Async JS** | [12-asynchronous-javascript](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/12-asynchronous-javascript) | Promises, `Promise.all`/`allSettled`/`race`/`any`, `async/await`, Event Loop, `fetch`, `AbortController` |
 | **6. Browser, Modern JS & Production** | [13-dom-and-browser](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/13-dom-and-browser), [14-modern-javascript-es6-plus](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/14-modern-javascript-es6-plus), [15-error-handling](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/15-error-handling), [16-modules-and-environment](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/16-modules-and-environment), [17-practical-javascript](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/17-practical-javascript) | DOM events, delegation, storage, `Set`/`Map`, errors, ESM vs CJS, debounce/throttle, security |
-| **7. Interview Prep** | [INTERVIEW-PREPARATION](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/INTERVIEW-PREPARATION) | 16 Q&A topic files, 20 coding problems, real-world scenarios |
+| **7. Interview Prep** | [INTERVIEW-PREPARATION](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/INTERVIEW-PREPARATION) | 15 Q&A topic files, output puzzles, 24 coding/polyfill problems, real-world scenarios |
 
 ---
 
@@ -77,6 +75,7 @@ Follow the folders in order (`01` → `17`), then practice `INTERVIEW-PREPARATIO
 - [ ] `comparison-operators.js`
 - [ ] `strict-vs-loose-equality.js`
 - [ ] `logical-and-ternary-operators.js`
+- [ ] `arithmetic-and-logical-assignment.js`
 
 ### 04 - Conditions & Loops
 - [ ] `conditional-statements.js`
@@ -96,6 +95,8 @@ Follow the folders in order (`01` → `17`), then practice `INTERVIEW-PREPARATIO
 - [ ] `return-statement.js`
 - [ ] `callback-functions.js`
 - [ ] `higher-order-functions.js`
+- [ ] `callbacks-and-higher-order-functions.js`
+- [ ] `currying-and-partial-application.js`
 - [ ] `iife.js`
 - [ ] `pure-and-impure-functions.js`
 - [ ] `recursion.js`
@@ -184,6 +185,7 @@ Follow the folders in order (`01` → `17`), then practice `INTERVIEW-PREPARATIO
 - [ ] `event-delegation.js`
 - [ ] `forms-and-preventDefault.js`
 - [ ] `web-storage-and-cookies.js`
+- [ ] `cors-csrf-and-script-loading.js`
 
 ### 14 - Modern JavaScript (ES6+)
 - [ ] `es6-plus-essentials.js`
@@ -201,6 +203,7 @@ Follow the folders in order (`01` → `17`), then practice `INTERVIEW-PREPARATIO
 - [ ] `es-modules-vs-commonjs.js`
 - [ ] `npm-and-package-json.js`
 - [ ] `environment-variables.js`
+- [ ] `dynamic-imports-and-reexports.js`
 
 ### 17 - Practical JavaScript
 - [ ] `debouncing.js`
@@ -215,6 +218,6 @@ Follow the folders in order (`01` → `17`), then practice `INTERVIEW-PREPARATIO
 ### INTERVIEW-PREPARATION
 - [ ] `01-javascript-fundamentals-questions.js` through `15-error-handling-and-modules-questions.js`
 - [ ] `16-output-based-questions.js`
-- [ ] `17-coding-problems-arrays-strings.js` (Problems 1–12)
-- [ ] `18-coding-problems-practical-polyfills.js` (Problems 13–20)
+- [ ] `17-coding-problems-arrays-strings.js` (Problems 1–14)
+- [ ] `18-coding-problems-practical-polyfills.js` (Problems 13–24)
 - [ ] `19-real-world-scenarios.js`

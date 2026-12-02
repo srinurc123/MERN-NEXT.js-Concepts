@@ -53,9 +53,12 @@ export function UrlSearchBox() {
     router.replace(`${pathname}?${params.toString()}`);
   }
 
+  const currentQuery = searchParams.get("q") ?? "";
+
   return (
     <input
-      defaultValue={searchParams.get("q") ?? ""}
+      key={currentQuery}
+      defaultValue={currentQuery}
       onChange={(e) => handleSearchChange(e.target.value)}
       placeholder="Search via URL..."
     />

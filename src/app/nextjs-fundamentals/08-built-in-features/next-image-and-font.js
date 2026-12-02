@@ -28,7 +28,7 @@ for web fonts.
 import Image from "next/image";
 import { Inter } from "next/font/google";
 const inter = Inter({ subsets: ["latin"] });
-<Image src="/hero.png" alt="Hero" width={800} height={400} priority />
+<Image src="/hero.png" alt="Hero" width={800} height={400} preload /> // Note: `priority` deprecated in Next 16; prefer `preload` or `loading="eager"` + `fetchPriority="high"`
 */
 
 // ============================================================
@@ -41,13 +41,14 @@ import Image from "next/image";
 export function HeroAndAvatarPreview() {
   return (
     <section>
-      {/* Above-the-fold hero image: add `priority` (or `preload`) so it loads immediately! */}
+      {/* Above-the-fold hero image: Next 16 replaces deprecated `priority` with `preload` (or `fetchPriority="high"` / `loading="eager"`) */}
       <Image
         src="/next.svg"
         alt="Next.js Logo"
         width={180}
         height={38}
-        priority
+        preload
+        unoptimized
       />
 
       {/* Responsive card image filling a parent with `position: relative` */}
@@ -56,6 +57,7 @@ export function HeroAndAvatarPreview() {
           src="/vercel.svg"
           alt="Banner"
           fill
+          unoptimized
           sizes="(max-width: 768px) 100vw, 300px"
           style={{ objectFit: "contain" }}
         />
@@ -83,7 +85,7 @@ images: {
 8. STEP-BY-STEP CODE EXPLANATION
 - `<Image width={180} height={38} />` reserves exact aspect-ratio space so the
   page never jumps when the image loads (`CLS = 0`).
-- `priority` disables lazy-loading for the main above-the-fold hero image (improves LCP!).
+- `preload` (Next 16 replacement for deprecated `priority`; or `fetchPriority="high"`) disables lazy-loading for the hero image (improves LCP!).
 - Using `fill` requires a parent with `position: relative` and a defined height/aspect-ratio.
 
 9. EXPECTED OUTPUT

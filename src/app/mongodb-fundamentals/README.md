@@ -40,7 +40,7 @@ Every concept file follows a consistent, practical structure:
 - `creating-listing-dropping-collections.js`
 - `inserting-and-viewing-documents-intro.js`
 
-### `03-crud-operations/` (10 files)
+### `03-crud-operations/` (11 files)
 - `insertOne.js`
 - `insertMany.js`
 - `find.js`
@@ -51,6 +51,7 @@ Every concept file follows a consistent, practical structure:
 - `deleteOne-and-deleteMany.js`
 - `upsert-basics.js`
 - `countDocuments-and-distinct.js`
+- `findOneAndUpdate-and-bulkWrite.js`
 
 ### `04-query-operators/` (4 files)
 - `comparison-operators.js`
@@ -75,12 +76,13 @@ Every concept file follows a consistent, practical structure:
 - `relationships-1-to-1-many-to-many.js`
 - `data-duplication-and-choosing-structure.js`
 
-### `08-aggregation/` (5 files)
+### `08-aggregation/` (6 files)
 - `aggregation-pipeline-basics.js`
 - `match-project-sort-limit-skip.js`
 - `group-and-accumulators.js`
 - `unwind-arrays.js`
 - `lookup-joins-basics.js`
+- `facet-and-addFields.js`
 
 ### `09-indexing-and-performance/` (3 files)
 - `indexes-basics-and-types.js`

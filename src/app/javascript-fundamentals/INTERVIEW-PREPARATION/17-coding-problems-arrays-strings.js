@@ -212,3 +212,41 @@ function elementFrequency(arr) {
 }
 // Time: O(n), Space: O(k). Edge cases: [].
 console.log("12. Frequency:", elementFrequency(["a", "b", "a", "c", "b", "a"]));
+
+// ------------------------------------------------------------
+// 13. Two Sum (Find Pair Indices Equal to Target)
+// ------------------------------------------------------------
+// Problem: Given `nums` and `target`, return indices `[i, j]` of two numbers adding to `target`.
+// Input: ([2, 7, 11, 15], 9) -> Output: [0, 1]
+// Approach: Store `num -> index` in a `Map`; check if `target - nums[i]` was already seen.
+function twoSum(nums, target) {
+  const seen = new Map();
+  for (let i = 0; i < nums.length; i++) {
+    const needed = target - nums[i];
+    if (seen.has(needed)) return [seen.get(needed), i];
+    seen.set(nums[i], i);
+  }
+  return [];
+}
+// Time: O(n), Space: O(n). Edge cases: negative numbers, duplicate values ([3, 3], 6).
+console.log("13. Two Sum:", twoSum([2, 7, 11, 15], 9));
+
+// ------------------------------------------------------------
+// 14. Valid Anagram Check
+// ------------------------------------------------------------
+// Problem: Return true if two strings have the exact same character counts.
+// Input: ("listen", "silent") -> Output: true
+// Approach: If lengths differ return false; count chars with a frequency Map (+1 / -1).
+function isAnagram(s, t) {
+  if (s.length !== t.length) return false;
+  const counts = new Map();
+  for (const ch of s) counts.set(ch, (counts.get(ch) ?? 0) + 1);
+  for (const ch of t) {
+    const next = (counts.get(ch) ?? 0) - 1;
+    if (next < 0) return false;
+    counts.set(ch, next);
+  }
+  return true;
+}
+// Time: O(n), Space: O(k). Edge cases: differing lengths, repeated chars ("aacc", "ccac").
+console.log("14. Valid Anagram:", isAnagram("listen", "silent"), "| rat/car:", isAnagram("rat", "car"));

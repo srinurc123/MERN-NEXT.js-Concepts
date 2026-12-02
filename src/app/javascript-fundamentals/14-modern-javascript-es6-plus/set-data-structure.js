@@ -49,6 +49,12 @@ const products = [
 const selectedProducts = products.filter((p) => selectedIds.has(p.id));
 console.log("Selected products:", selectedProducts);
 
+// 3. `WeakSet`: track object references weakly (e.g., visited objects during cloning)
+const visited = new WeakSet();
+const node = { name: "root" };
+visited.add(node);
+console.log("WeakSet tracks node?", visited.has(node));
+
 /*
 G. STEP-BY-STEP EXECUTION
 1. `new Set(rawIds)` drops duplicate `101` and `102`, preserving insertion order.

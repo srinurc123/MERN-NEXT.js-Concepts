@@ -51,7 +51,13 @@ const questions = [
     id: 8,
     question: "How should you safely convert an ID from `req.params.id` before querying `_id` in Node.js?",
     answer:
-      "Validate first with `ObjectId.isValid(id)`—if false, return HTTP `400 Bad Request` immediately instead of letting `new ObjectId(id)` throw an unhandled `BSONError` 500.",
+      "Validate both 24-hex format (`/^[a-f\\d]{24}$/i.test(id)`) AND `ObjectId.isValid(id)` before `new ObjectId(id)`—note `bson`'s `ObjectId.isValid()` returns `true` for ANY 12-character string like `'12characters'`! Return HTTP `400` if invalid instead of crashing with `BSONError`.",
+  },
+  {
+    id: 9,
+    question: "What is Write Concern (`w: 'majority'`) in MongoDB?",
+    answer:
+      "Write Concern controls how many replica-set nodes must persist a write before acknowledging success. `w: 'majority'` ensures the primary and a majority of nodes have written the change (preventing rollback data loss during failover).",
   },
 ];
 

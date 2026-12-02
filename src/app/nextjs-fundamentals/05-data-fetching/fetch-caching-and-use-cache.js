@@ -5,10 +5,9 @@
 /*
 2. WHAT IS IT?
 Understanding Next.js caching behavior (version-aware for interviews!):
-- **Next.js 15 & 16 Default**: `fetch()` is **NOT cached by default** (`no-store` behavior)—
-  it fetches fresh data on every request unless you opt into caching!
-  *(In older Next.js 13/14, `fetch()` WAS cached by default!)*
-- **Next.js 16 Cache Components (`cacheComponents: true` in `next.config.ts`)**:
+- **Next.js 15 & 16 Default**: `fetch()` uses **`auto no cache`** (uncached at request time on dynamic routes & dev, cached once at build time on static routes—use `cache: "no-store"` if a route must opt into dynamic request-time fetches).
+  *(In older Next.js 13/14, `fetch()` cached aggressively as `force-cache` by default!)*
+- **Next.js 16 Cache Components (`cacheComponents: true` + `partialPrefetching: true` in `next.config.ts`)**:
   Use `"use cache"` inside async data functions or components, paired with
   `cacheLife("hours")` from `"next/cache"`!
 - **Without `cacheComponents`**: Use `fetch(url, { cache: "force-cache" })` or

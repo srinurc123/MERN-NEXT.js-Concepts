@@ -1,3 +1,5 @@
+"use client";
+
 // ============================================================
 // A. CONCEPT NAME: React vs JavaScript, Reconciliation & React Fiber Basics
 // ============================================================

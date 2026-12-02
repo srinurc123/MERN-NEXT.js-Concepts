@@ -14,7 +14,7 @@ Check off each file after reading the explanation, running `node <file>`, and so
 - [ ] `creating-listing-dropping-collections.js`
 - [ ] `inserting-and-viewing-documents-intro.js`
 
-## 03-crud-operations (10)
+## 03-crud-operations (11)
 - [ ] `insertOne.js`
 - [ ] `insertMany.js`
 - [ ] `find.js`
@@ -25,6 +25,7 @@ Check off each file after reading the explanation, running `node <file>`, and so
 - [ ] `deleteOne-and-deleteMany.js`
 - [ ] `upsert-basics.js`
 - [ ] `countDocuments-and-distinct.js`
+- [ ] `findOneAndUpdate-and-bulkWrite.js`
 
 ## 04-query-operators (4)
 - [ ] `comparison-operators.js`
@@ -49,12 +50,13 @@ Check off each file after reading the explanation, running `node <file>`, and so
 - [ ] `relationships-1-to-1-many-to-many.js`
 - [ ] `data-duplication-and-choosing-structure.js`
 
-## 08-aggregation (5)
+## 08-aggregation (6)
 - [ ] `aggregation-pipeline-basics.js`
 - [ ] `match-project-sort-limit-skip.js`
 - [ ] `group-and-accumulators.js`
 - [ ] `unwind-arrays.js`
 - [ ] `lookup-joins-basics.js`
+- [ ] `facet-and-addFields.js`
 
 ## 09-indexing-and-performance (3)
 - [ ] `indexes-basics-and-types.js`

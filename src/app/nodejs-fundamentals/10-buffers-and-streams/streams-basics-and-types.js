@@ -63,7 +63,7 @@ sourceStream
 // Example 2 (Real Node.js Usage): Built-in `zlib.createGzip()` Transform Stream
 const zlib = require("node:zlib");
 const gzip = zlib.createGzip();
-console.log("2. Is zlib.createGzip a Transform stream?", typeof gzip.transform === "function" || typeof gzip._transform === "function");
+console.log("2. Is zlib.createGzip a Transform stream?", gzip instanceof Transform);
 
 /*
 8. LINE-BY-LINE EXPLANATION

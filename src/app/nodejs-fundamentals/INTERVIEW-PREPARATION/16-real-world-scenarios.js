@@ -41,3 +41,15 @@ Scenario 5: `console.log(process.env.FEATURE_ENABLED)` prints `"false"`, yet
 */
 
 console.log("Scenario 5 check -> Boolean('false'):", Boolean("false"), "| === 'true':", "false" === "true");
+
+/*
+Scenario 6: A user uploads/requests `/files?name=../../.env` on your static file route! How do you prevent Path Traversal?
+- Difficulty: Medium
+- Short Interview Answer: "Resolve the path against your safe `PUBLIC_DIR` using `path.resolve(PUBLIC_DIR, filename)` and verify `resolved.startsWith(PUBLIC_DIR + path.sep)` (rejecting `403` otherwise) so `../` cannot escape outside the intended directory."
+*/
+
+/*
+Scenario 7: Your Node service's RAM climbs steadily over 24 hours until crashing, or `Promise.all` over 5,000 files throws `EMFILE`!
+- Difficulty: Medium
+- Short Interview Answer: "For creeping RAM, inspect `process.memoryUsage().heapUsed` and capture two Chrome `--inspect` heap snapshots to find unbounded in-memory caches, unremoved listeners, or uncleaned `setInterval`s. For `EMFILE` (too many open file descriptors), process files in bounded concurrency batches (e.g., 20 at a time) instead of 5,000 in one `Promise.all`."
+*/

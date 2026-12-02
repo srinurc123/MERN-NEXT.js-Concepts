@@ -36,3 +36,32 @@ Bug 5 [Medium]: `app/error.js` doesn't catch error thrown inside `app/layout.js`
 - Why: `layout.js` wraps `error.js` in the same segment!
 - Fix: Place `error.js` in a parent folder, or create `app/global-error.js` (with `<html><body>`) for root layout errors.
 */
+
+/*
+Bug 6 [Medium]: Invalid HTML Nesting Hydration Mismatch (`<p><div>...</div></p>` or `<Link><a/></Link>`)
+- Why: The browser auto-repairs invalid nested tags before React hydrates, creating a DOM mismatch!
+- Fix: Keep block elements (`<div>`, `<ul>`) outside `<p>`, and remember Next `<Link>` already renders `<a>`!
+*/
+
+/*
+Bug 7 [Easy]: Importing a `"server-only"` DB helper or `fs` into a `"use client"` file
+- Fix: Move DB/secret work into a Server Component or Server Action, and pass only sanitized serializable DTO props down.
+*/
+
+/*
+Bug 8 [Medium]: `useActionState` throws `formData.get is not a function`!
+- Broken: `async function saveNote(formData) { ... }` passed to `useActionState(saveNote, init)`.
+- Why: `useActionState` passes `(prevState, formData)` — `formData` is the 2nd argument!
+- Fix: `async function saveNote(_prevState, formData) { ... }`.
+*/
+
+/*
+Bug 9 [Easy]: `next/image` throws `Invalid src prop ... is not configured under images in your next.config.js`
+- Fix: Add the external hostname to `images: { remotePatterns: [{ protocol: "https", hostname: "..." }] }` in `next.config.ts`.
+*/
+
+/*
+Bug 10 [Easy / Medium]: Destructuring `const { NEXT_PUBLIC_API } = process.env` returns `undefined` in browser!
+- Why: Next.js inlines `process.env.NEXT_PUBLIC_*` statically at build time ONLY on full dot references!
+- Fix: Read `process.env.NEXT_PUBLIC_API` directly without destructuring `process.env`.
+*/

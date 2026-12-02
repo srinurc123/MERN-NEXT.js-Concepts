@@ -25,9 +25,9 @@ const scenarios = [
   },
   {
     id: 4,
-    scenario: "Orders Page Takes 3 Seconds When Filtering by `userId` and Sorting by `createdAt`",
+    scenario: "Orders Page Takes 3 Seconds When Filtering by `userId` + `status` and Sorting by `createdAt`",
     solution:
-      "Run `.explain('executionStats')` to confirm `COLLSCAN` or in-memory `SORT`. Apply the ESR rule to create `{ userId: 1, status: 1, createdAt: -1 }` so MongoDB uses `IXSCAN` without sorting in memory.",
+      "Run `.explain('executionStats')` to confirm `COLLSCAN` or in-memory `SORT`. Apply the ESR rule to create `{ userId: 1, status: 1, createdAt: -1 }` so MongoDB uses `IXSCAN` without sorting in memory (or `{ userId: 1, createdAt: -1 }` if `status` isn't in the filter).",
   },
   {
     id: 5,

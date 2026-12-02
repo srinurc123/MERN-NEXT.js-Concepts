@@ -66,6 +66,7 @@ demoCommonErrorCodes();
 // Example 2 (Real Node.js Usage): Global Safety Net Listener Pattern
 process.on("unhandledRejection", (reason) => {
   console.error("Global safety log (unhandledRejection):", reason);
+  // In production, exit cleanly (`process.exitCode = 1` / shutdown server) instead of swallowing!
 });
 
 /*

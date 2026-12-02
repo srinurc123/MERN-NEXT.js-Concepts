@@ -155,3 +155,69 @@ function myReduce(arr, callback, initialValue) {
 // Time: O(n), Space: O(1) extra. Edge cases: `initialValue = 0`, empty array without initialValue.
 console.log("20. myReduce sum:", myReduce([1, 2, 3, 4], (a, b) => a + b, 0));
 console.log("20. myReduce no init:", myReduce([5, 10], (a, b) => a + b));
+
+// Note: On Array.prototype (`Array.prototype.myMap = function(cb, thisArg) { ... }`),
+// check `if (i in this)` to respect sparse arrays and pass `cb.call(thisArg, this[i], i, this)`.
+
+// ------------------------------------------------------------
+// 21. Custom `myBind` Polyfill (`Function.prototype.myBind`)
+// ------------------------------------------------------------
+// Problem: Recreate `fn.bind(context, ...presetArgs)` using closure + `.apply()`.
+Function.prototype.myBind = function (context, ...presetArgs) {
+  const originalFn = this;
+  return function (...laterArgs) {
+    return originalFn.apply(context, [...presetArgs, ...laterArgs]);
+  };
+};
+function greetBind(greeting, city) { return `${greeting}, ${this.name} from ${city}`; }
+const boundHello = greetBind.myBind({ name: "Asha" }, "Hi");
+console.log("21. myBind:", boundHello("Pune"));
+
+// ------------------------------------------------------------
+// 22. Recursive `deepClone(value)` (With Circular Reference Guard)
+// ------------------------------------------------------------
+// Problem: Deeply clone primitives, arrays, plain objects, and `null`.
+function deepClone(val, seen = new WeakMap()) {
+  if (val === null || typeof val !== "object") return val;
+  if (val instanceof Date) return new Date(val.getTime());
+  if (seen.has(val)) return seen.get(val);
+
+  const clone = Array.isArray(val) ? [] : {};
+  seen.set(val, clone);
+  for (const key of Object.keys(val)) {
+    clone[key] = deepClone(val[key], seen);
+  }
+  return clone;
+}
+const origObj = { user: { name: "Rohan" }, tags: ["js"] };
+const clonedObj = deepClone(origObj);
+clonedObj.user.name = "Changed";
+console.log("22. deepClone orig unchanged:", origObj.user.name);
+
+// ------------------------------------------------------------
+// 23. Implement `curry(fn)`
+// ------------------------------------------------------------
+function curry(fn) {
+  return function curried(...args) {
+    if (args.length >= fn.length) return fn.apply(this, args);
+    return (...more) => curried.apply(this, [...args, ...more]);
+  };
+}
+const add3 = curry((a, b, c) => a + b + c);
+console.log("23. curry add3(1)(2)(3):", add3(1)(2)(3), "| add3(1,2)(3):", add3(1, 2)(3));
+
+// ------------------------------------------------------------
+// 24. Implement `memoize(fn)` Caching Wrapper
+// ------------------------------------------------------------
+function memoize(fn) {
+  const cache = new Map();
+  return function (...args) {
+    const key = JSON.stringify(args);
+    if (cache.has(key)) return cache.get(key);
+    const result = fn.apply(this, args);
+    cache.set(key, result);
+    return result;
+  };
+}
+const slowSquare = memoize((n) => n * n);
+console.log("24. memoize(6):", slowSquare(6), "| cached:", slowSquare(6));

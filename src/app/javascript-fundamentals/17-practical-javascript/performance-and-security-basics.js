@@ -54,18 +54,21 @@ function escapeHtml(text) {
 const maliciousName = '<script>stealCookies()</script>';
 console.log("Escaped safe HTML:", escapeHtml(maliciousName));
 
-// Safe key assignment ignoring `__proto__` / `constructor`
+// Safe key assignment ignoring `__proto__` / `constructor` / `prototype`
+const BLOCKED_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 function safePick(source, allowedKeys) {
   const result = {};
   for (const key of allowedKeys) {
-    if (Object.hasOwn(source, key)) {
+    if (!BLOCKED_KEYS.has(key) && Object.hasOwn(source, key)) {
       result[key] = source[key];
     }
   }
   return result;
 }
 
-console.log("Safe user payload:", safePick({ name: "Asha", isAdmin: true, __proto__: {} }, ["name"]));
+// JSON.parse creates a real own `"__proto__"` property (unlike `{ __proto__: {} }` object literal!)
+const untrustedPayload = JSON.parse('{"name":"Asha","isAdmin":true,"__proto__":{"polluted":true}}');
+console.log("Safe user payload:", safePick(untrustedPayload, ["name"]));
 
 /*
 G. STEP-BY-STEP EXECUTION

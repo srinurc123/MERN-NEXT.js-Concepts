@@ -4,13 +4,15 @@
 
 /*
 2. WHAT IS IT?
-On every tick, the Node.js Event Loop walks through 5 main phases in order
-(draining `nextTick` and `Promise` microtasks between phases!):
+On every tick, the Node.js Event Loop walks through 6 official Libuv phases
+(with phase 3 Idle/Prepare used internally, leaving 5 developer-facing phases;
+draining `process.nextTick` and `Promise` microtasks between phases!):
 1. **Timers Phase**: Runs callbacks from `setTimeout()` and `setInterval()` whose time has expired.
 2. **Pending Callbacks Phase**: Runs deferred OS/system error callbacks (like TCP errors).
-3. **Poll Phase**: Waits for & runs incoming I/O callbacks (`fs.readFile`, HTTP requests).
-4. **Check Phase**: Runs `setImmediate()` callbacks immediately after Poll!
-5. **Close Callbacks Phase**: Runs cleanup close events (e.g. `socket.on("close")`).
+3. **Idle, Prepare** *(internal Libuv housekeeping phase)*.
+4. **Poll Phase**: Waits for & runs incoming I/O callbacks (`fs.readFile`, HTTP requests).
+5. **Check Phase**: Runs `setImmediate()` callbacks immediately after Poll!
+6. **Close Callbacks Phase**: Runs cleanup close events (e.g. `socket.on("close")`).
 
 3. WHY DO WE NEED IT?
 Understanding Poll -> Check -> Timers explains why `setImmediate` beats `setTimeout(..., 0)`

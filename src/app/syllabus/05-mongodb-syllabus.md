@@ -1,7 +1,7 @@
 # 05 — MongoDB Syllabus (`src/app/mongodb-fundamentals/`)
 
 - **Root Documentation**: [README.md](../mongodb-fundamentals/README.md) | [PROGRESS-CHECKLIST.md](../mongodb-fundamentals/PROGRESS-CHECKLIST.md)
-- **Totals**: 12 Concept Modules (**49** `.js` concept files) + **10** Interview Preparation files (**91** interview items; **61** files total).
+- **Totals**: 12 Concept Modules (**51** `.js` concept files) + **10** Interview Preparation files (**96** interview items; **63** files total).
 
 ---
 
@@ -19,11 +19,11 @@
 - `creating-listing-dropping-collections.js` — `createCollection`, `show collections`, `drop()`
 - `inserting-and-viewing-documents-intro.js` — First inserts & pretty inspection
 
-### `03-crud-operations/` (10 files)
+### `03-crud-operations/` (11 files)
 - `insertOne.js`, `insertMany.js` (`ordered` inserts)
 - `find.js` (cursors & `.toArray()`), `findOne.js`
 - `updateOne.js` (`matchedCount` vs `modifiedCount`), `updateMany.js`, `replaceOne.js`
-- `deleteOne-and-deleteMany.js`, `upsert-basics.js` (`$setOnInsert`), `countDocuments-and-distinct.js`
+- `deleteOne-and-deleteMany.js`, `upsert-basics.js` (`$setOnInsert`), `countDocuments-and-distinct.js`, `findOneAndUpdate-and-bulkWrite.js`
 
 ### `04-query-operators/` (4 files)
 - `comparison-operators.js` — `$eq`, `$ne`, `$gt`, `$gte`, `$lt`, `$lte`, `$in`, `$nin`
@@ -48,12 +48,13 @@
 - `relationships-1-to-1-many-to-many.js` — 1:1, 1:Few, 1:Many, Many:Many bridge collections
 - `data-duplication-and-choosing-structure.js` — Extended Reference & Computed Patterns
 
-### `08-aggregation/` (5 files)
+### `08-aggregation/` (6 files)
 - `aggregation-pipeline-basics.js` — Stage flow & putting `$match` early
 - `match-project-sort-limit-skip.js` — `$match`, `$project` vs `$addFields`, `$sort`, `$skip`, `$limit`
 - `group-and-accumulators.js` — `$group` (`_id`), `$sum`, `$avg`, `$min`, `$max`, `$push`, `$addToSet`
 - `unwind-arrays.js` — Flattening arrays & `preserveNullAndEmptyArrays`
-- `lookup-joins-basics.js` — `$lookup` left outer joins across collections
+- `lookup-joins-basics.js` — `$lookup` left outer joins & pipeline joins
+- `facet-and-addFields.js` — `$addFields`/`$set`, `$cond`, and `$facet` single-query pagination + total count
 
 ### `09-indexing-and-performance/` (3 files)
 - `indexes-basics-and-types.js` — B-tree indexes, ESR rule, Left-Prefix, Multikey, TTL, Text
@@ -76,14 +77,14 @@
 
 ---
 
-## Interview Preparation (`INTERVIEW-PREPARATION/`, 10 files, 91 items)
+## Interview Preparation (`INTERVIEW-PREPARATION/`, 10 files, 96 items)
 - `01-mongodb-fundamentals-questions.js` (10)
-- `02-crud-and-operators-questions.js` (12)
+- `02-crud-and-operators-questions.js` (13)
 - `03-data-modeling-questions.js` (8)
 - `04-aggregation-questions.js` (10)
 - `05-indexing-and-performance-questions.js` (9)
-- `06-validation-transactions-and-driver-questions.js` (8)
-- `07-difference-questions.js` (12 pairs)
+- `06-validation-transactions-and-driver-questions.js` (9)
+- `07-difference-questions.js` (15 pairs)
 - `08-query-debugging-questions.js` (8 debugging cases)
 - `09-coding-and-query-problems.js` (8 problem categories)
 - `10-real-world-scenarios.js` (6 architecture scenarios)

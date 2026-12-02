@@ -32,9 +32,12 @@ const sorted = nums.toSorted((a, b) => a - b); // Does NOT mutate `nums`!
 
 const scores = [40, 10, 95, 25];
 
-// 1. `.at(-1)` and immutable `.toSorted()`
+// 1. `.at(-1)` and immutable `.toSorted()` (ES2023+ with safe fallback)
 console.log("Last score:", scores.at(-1)); // 25
-const ascending = scores.toSorted((a, b) => a - b);
+const ascending =
+  typeof scores.toSorted === "function"
+    ? scores.toSorted((a, b) => a - b)
+    : [...scores].sort((a, b) => a - b);
 console.log("toSorted:", ascending, "| Original untouched:", scores);
 
 // 2. `structuredClone` for safe deep copy
@@ -43,13 +46,16 @@ const cloned = structuredClone(state);
 cloned.user.name = "Changed";
 console.log("Original user name:", state.user.name); // Still "Kiran"!
 
-// 3. `Object.hasOwn` and `Object.groupBy`
+// 3. `Object.hasOwn` and `Object.groupBy` (ES2024+ with safe reduce fallback)
 const tasks = [
   { title: "Auth API", status: "done" },
   { title: "UI Polish", status: "todo" },
   { title: "Tests", status: "done" },
 ];
-const grouped = Object.groupBy(tasks, (t) => t.status);
+const grouped =
+  typeof Object.groupBy === "function"
+    ? Object.groupBy(tasks, (t) => t.status)
+    : tasks.reduce((acc, t) => ((acc[t.status] ??= []).push(t), acc), Object.create(null));
 console.log("Grouped tasks:", grouped);
 console.log("Has own 'done'?", Object.hasOwn(grouped, "done"));
 

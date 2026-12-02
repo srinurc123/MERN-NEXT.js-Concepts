@@ -65,6 +65,13 @@ setTimeout(() => safeLog("Server started cleanly"), 10);
 const scores = [42, 88, 67];
 console.log("Max via apply:", Math.max.apply(null, scores));
 
+// Example 3: Double .bind() & Arrow function .call() traps
+function showX() { return this?.x; }
+const doubleBound = showX.bind({ x: 1 }).bind({ x: 2 });
+console.log("Double .bind() (first wins):", doubleBound()); // 1
+const arrowCtx = () => typeof this;
+console.log("Arrow .call({ a: 1 }) ignores context (not 1):", arrowCtx.call({ a: 1 }));
+
 /*
 G. STEP-BY-STEP EXECUTION
 1. `introduce.call(dev1, ...)` sets `this = dev1` and runs `introduce` immediately.
