@@ -1,6 +1,6 @@
 # Master Interview Prep Progress Tracker
 
-Track your completion across all **64 concept modules** and **86 interview files** across JavaScript, Node.js, React, Next.js, and MongoDB.
+Track your completion across all **64 concept modules** and **125 interview files (250 questions)** across JavaScript, Node.js, React, Next.js, and MongoDB.
 
 ## 1. JavaScript ([../javascript-fundamentals/](../javascript-fundamentals/)) — 17 Modules + 25 Interview Files
 - [ ] [01-basics/](../javascript-fundamentals/01-basics/) (4)
@@ -22,7 +22,7 @@ Track your completion across all **64 concept modules** and **86 interview files
 - [ ] [17-practical-javascript/](../javascript-fundamentals/17-practical-javascript/) (8)
 - [ ] [INTERVIEW-PREPARATION/](../javascript-fundamentals/INTERVIEW-PREPARATION/) (25 files, 50 questions)
 
-## 2. Node.js ([../nodejs-fundamentals/](../nodejs-fundamentals/)) — 14 Modules + 16 Interview Files
+## 2. Node.js ([../nodejs-fundamentals/](../nodejs-fundamentals/)) — 14 Modules + 25 Interview Files
 - [ ] [01-fundamentals/](../nodejs-fundamentals/01-fundamentals/) (10)
 - [ ] [02-npm-and-project-setup/](../nodejs-fundamentals/02-npm-and-project-setup/) (6)
 - [ ] [03-modules/](../nodejs-fundamentals/03-modules/) (6)
@@ -37,7 +37,7 @@ Track your completion across all **64 concept modules** and **86 interview files
 - [ ] [12-process-and-environment/](../nodejs-fundamentals/12-process-and-environment/) (4)
 - [ ] [13-error-handling/](../nodejs-fundamentals/13-error-handling/) (5)
 - [ ] [14-practical-examples/](../nodejs-fundamentals/14-practical-examples/) (4)
-- [ ] [INTERVIEW-PREPARATION/](../nodejs-fundamentals/INTERVIEW-PREPARATION/) (16 files)
+- [ ] [INTERVIEW-PREPARATION/](../nodejs-fundamentals/INTERVIEW-PREPARATION/) (25 files, 50 questions)
 
 ## 3. React ([../react-fundamentals/](../react-fundamentals/)) — 8 Modules + 25 Interview Files
 - [ ] [01-react-basics/](../react-fundamentals/01-react-basics/) (5)
@@ -50,7 +50,7 @@ Track your completion across all **64 concept modules** and **86 interview files
 - [ ] [08-routing-and-real-world-react/](../react-fundamentals/08-routing-and-real-world-react/) (6)
 - [ ] [INTERVIEW-PREPARATION/](../react-fundamentals/INTERVIEW-PREPARATION/) (25 files, 50 questions)
 
-## 4. Next.js ([../nextjs-fundamentals/](../nextjs-fundamentals/)) — 13 Modules + 10 Interview Files
+## 4. Next.js ([../nextjs-fundamentals/](../nextjs-fundamentals/)) — 13 Modules + 25 Interview Files
 - [ ] [01-fundamentals/](../nextjs-fundamentals/01-fundamentals/) (6)
 - [ ] [02-routing/](../nextjs-fundamentals/02-routing/) (6)
 - [ ] [03-rendering/](../nextjs-fundamentals/03-rendering/) (5)
@@ -64,9 +64,9 @@ Track your completion across all **64 concept modules** and **86 interview files
 - [ ] [11-performance/](../nextjs-fundamentals/11-performance/) (2)
 - [ ] [12-deployment/](../nextjs-fundamentals/12-deployment/) (2)
 - [ ] [13-practical-examples/](../nextjs-fundamentals/13-practical-examples/) (3)
-- [ ] [INTERVIEW-PREPARATION/](../nextjs-fundamentals/INTERVIEW-PREPARATION/) (10 files)
+- [ ] [INTERVIEW-PREPARATION/](../nextjs-fundamentals/INTERVIEW-PREPARATION/) (25 files, 50 questions)
 
-## 5. MongoDB ([../mongodb-fundamentals/](../mongodb-fundamentals/)) — 12 Modules + 10 Interview Files
+## 5. MongoDB ([../mongodb-fundamentals/](../mongodb-fundamentals/)) — 12 Modules + 25 Interview Files
 - [ ] [01-fundamentals/](../mongodb-fundamentals/01-fundamentals/) (5)
 - [ ] [02-database-and-collections/](../mongodb-fundamentals/02-database-and-collections/) (3)
 - [ ] [03-crud-operations/](../mongodb-fundamentals/03-crud-operations/) (11)
@@ -79,4 +79,4 @@ Track your completion across all **64 concept modules** and **86 interview files
 - [ ] [10-validation/](../mongodb-fundamentals/10-validation/) (2)
 - [ ] [11-transactions/](../mongodb-fundamentals/11-transactions/) (2)
 - [ ] [12-nodejs-driver/](../mongodb-fundamentals/12-nodejs-driver/) (4)
-- [ ] [INTERVIEW-PREPARATION/](../mongodb-fundamentals/INTERVIEW-PREPARATION/) (10 files)
+- [ ] [INTERVIEW-PREPARATION/](../mongodb-fundamentals/INTERVIEW-PREPARATION/) (25 files, 50 questions)

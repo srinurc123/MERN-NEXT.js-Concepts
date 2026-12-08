@@ -1,7 +1,7 @@
 # 02 — Node.js Syllabus ([src/app/nodejs-fundamentals/](../nodejs-fundamentals/))
 
 - **Root Documentation**: [README.md](../nodejs-fundamentals/README.md) | [PROGRESS-CHECKLIST.md](../nodejs-fundamentals/PROGRESS-CHECKLIST.md)
-- **Totals**: 14 Concept Modules (**75** concept `.js` files) + **16** Interview Preparation files (**93** files total).
+- **Totals**: 14 Concept Modules (**75** concept `.js` files) + **25** Interview Preparation files (**50** questions; **102** files total).
 
 ---
 
@@ -64,20 +64,29 @@
 
 ---
 
-## Interview Preparation ([INTERVIEW-PREPARATION/](../nodejs-fundamentals/INTERVIEW-PREPARATION/), 16 files)
-- [01-nodejs-fundamentals.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/01-nodejs-fundamentals.js)
-- [02-nodejs-architecture.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/02-nodejs-architecture.js)
-- [03-npm-and-modules.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/03-npm-and-modules.js)
-- [04-core-modules.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/04-core-modules.js)
-- [05-filesystem-and-path.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/05-filesystem-and-path.js)
-- [06-events-and-event-emitter.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/06-events-and-event-emitter.js)
-- [07-asynchronous-nodejs.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/07-asynchronous-nodejs.js)
-- [08-event-loop.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/08-event-loop.js)
-- [09-buffers-and-streams.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/09-buffers-and-streams.js)
-- [10-http-module.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/10-http-module.js)
-- [11-process-and-environment.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/11-process-and-environment.js)
-- [12-error-handling.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/12-error-handling.js)
-- [13-output-based-questions.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/13-output-based-questions.js)
-- [14-practical-nodejs-questions.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/14-practical-nodejs-questions.js)
-- [15-coding-problems.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/15-coding-problems.js)
-- [16-real-world-scenarios.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/16-real-world-scenarios.js)
+## Interview Preparation ([INTERVIEW-PREPARATION/](../nodejs-fundamentals/INTERVIEW-PREPARATION/), 25 files, 50 questions)
+- [01-nodejs-basics.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/01-nodejs-basics.js) — Node.js runtime, V8 & single-threaded scalability, Node vs Browser JS & `process`
+- [02-event-loop.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/02-event-loop.js) — Event loop phases & libuv thread pool, `nextTick` vs `setImmediate` vs `setTimeout` vs Promises
+- [03-async-patterns.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/03-async-patterns.js) — Callbacks, Promises, `async/await` & conversions, `Promise.all`/`allSettled`/`race`/`any`
+- [04-modules.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/04-modules.js) — CommonJS vs ES Modules, `require` resolution, caching, `exports` & circular dependencies
+- [05-core-modules-fs-path.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/05-core-modules-fs-path.js) — `fs` sync vs callback vs promises, `path`, `os`, `url`, `__dirname` & `path.join`
+- [06-events.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/06-events.js) — `EventEmitter` (`on`, `once`, `emit`, `off`, `error`), custom EventEmitter / pub-sub
+- [07-streams.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/07-streams.js) — 4 stream types & memory efficiency, `pipe`, `pipeline`, backpressure & large files
+- [08-buffers-and-transform.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/08-buffers-and-transform.js) — `Buffer` creation & encodings, custom Transform stream (uppercase & CSV parser)
+- [09-http-server.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/09-http-server.js) — Core `http` server, custom router with methods, status codes & JSON body parsing
+- [10-express-basics.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/10-express-basics.js) — Express routing (`params`, `query`, `body`), middleware order & custom logger
+- [11-express-advanced.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/11-express-advanced.js) — Centralized error handling & async errors, routes/controllers/services/MVC structure
+- [12-rest-api-crud.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/12-rest-api-crud.js) — REST principles, status codes & `PUT` vs `PATCH`, complete CRUD API (memory + DB)
+- [13-authentication-jwt.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/13-authentication-jwt.js) — JWT structure, access vs refresh tokens, `bcrypt` hashing & register/login endpoints
+- [14-authorization-and-sessions.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/14-authorization-and-sessions.js) — Sessions vs JWT vs cookies (`httpOnly`, `secure`, `sameSite`), RBAC middleware & OAuth 2.0
+- [15-security.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/15-security.js) — XSS, CSRF, SQL/NoSQL injection, Helmet & CORS, rate limiting & secrets management
+- [16-validation-and-config.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/16-validation-and-config.js) — Request validation with Zod/Joi, environment variables, `dotenv` & config management
+- [17-database-integration.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/17-database-integration.js) — MongoDB/SQL connection pooling & reuse, offset vs cursor pagination, filtering & sorting
+- [18-file-handling.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/18-file-handling.js) — Multer file uploads (limits, validation, storage), streaming large uploads & downloads
+- [19-scaling-processes.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/19-scaling-processes.js) — `cluster` vs `worker_threads`, `child_process` (`spawn` vs `exec` vs `fork`)
+- [20-caching-and-queues.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/20-caching-and-queues.js) — Redis cache-aside, TTL & invalidation, BullMQ background jobs & cron tasks
+- [21-realtime.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/21-realtime.js) — WebSockets (`Socket.io`/`ws`) rooms & broadcasting, WebSockets vs SSE vs long polling & chat server
+- [22-error-handling-and-process.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/22-error-handling-and-process.js) — `uncaughtException`, `unhandledRejection` & graceful shutdown, `process` & Pino/Winston logging
+- [23-testing.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/23-testing.js) — Unit & integration testing with Jest & Supertest, mocking/stubbing/spying & testing pyramid
+- [24-production-and-debugging.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/24-production-and-debugging.js) — Deployment (PM2, Docker, nginx, health checks, CI/CD), memory leaks & `--inspect` profiling
+- [25-coding-challenges.js](../nodejs-fundamentals/INTERVIEW-PREPARATION/25-coding-challenges.js) — `promisify`, retry with exponential backoff, concurrency limiter, LRU cache & rate limiters

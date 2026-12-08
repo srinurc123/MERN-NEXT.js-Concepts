@@ -1,7 +1,7 @@
 # 04 — Next.js App Router (v16) Syllabus ([src/app/nextjs-fundamentals/](../nextjs-fundamentals/))
 
 - **Root Documentation**: [README.md](../nextjs-fundamentals/README.md) | [PROGRESS-CHECKLIST.md](../nextjs-fundamentals/PROGRESS-CHECKLIST.md)
-- **Totals**: 13 Concept Modules (**49** `.js` concept files) + **10** Interview Preparation files (**60** interview items; **61** files total).
+- **Totals**: 13 Concept Modules (**49** `.js` concept files) + **25** Interview Preparation files (**50** questions; **76** files total).
 
 ---
 
@@ -84,14 +84,29 @@
 
 ---
 
-## Interview Preparation ([INTERVIEW-PREPARATION/](../nextjs-fundamentals/INTERVIEW-PREPARATION/), 10 files, 60 items)
-- [01-nextjs-fundamentals-and-routing.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/01-nextjs-fundamentals-and-routing.js) (4)
-- [02-rendering-csr-ssr-ssg-isr.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/02-rendering-csr-ssr-ssg-isr.js) (4)
-- [03-server-vs-client-components.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/03-server-vs-client-components.js) (3)
-- [04-data-fetching-and-caching.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/04-data-fetching-and-caching.js) (4)
-- [05-route-handlers-and-server-actions.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/05-route-handlers-and-server-actions.js) (4)
-- [06-built-in-features-auth-and-deployment.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/06-built-in-features-auth-and-deployment.js) (5)
-- [07-difference-questions.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/07-difference-questions.js) (13 comparisons)
-- [08-debugging-and-hydration-questions.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/08-debugging-and-hydration-questions.js) (10 debugging cases)
-- [09-practical-coding-problems.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/09-practical-coding-problems.js) (9 App Router tasks)
-- [10-real-world-scenarios.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/10-real-world-scenarios.js) (4)
+## Interview Preparation ([INTERVIEW-PREPARATION/](../nextjs-fundamentals/INTERVIEW-PREPARATION/), 25 files, 50 questions)
+- [01-nextjs-basics.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/01-nextjs-basics.js) — Next.js vs plain React, App Router vs Pages Router
+- [02-routing-basics.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/02-routing-basics.js) — File-based routing & special files, dynamic/catch-all routes & route groups
+- [03-layouts-and-navigation.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/03-layouts-and-navigation.js) — Nested layouts, templates & shared UI, `Link`, navigation hooks & prefetching
+- [04-rendering-strategies.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/04-rendering-strategies.js) — CSR vs SSR vs SSG vs ISR, static vs dynamic rendering in App Router
+- [05-server-vs-client-components.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/05-server-vs-client-components.js) — Server vs Client Components (`"use client"`), `children` composition patterns
+- [06-data-fetching.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/06-data-fetching.js) — Server Component fetching (parallel vs sequential), Client fetching (SWR/React Query vs `useEffect`)
+- [07-caching-and-revalidation.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/07-caching-and-revalidation.js) — Next.js caching layers, time-based & on-demand revalidation (`revalidatePath`, `revalidateTag`)
+- [08-pages-router-data.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/08-pages-router-data.js) — `getStaticProps`, `getServerSideProps` & `getStaticPaths`, migrating Pages to App Router
+- [09-loading-and-streaming.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/09-loading-and-streaming.js) — `loading.js`, `Suspense` & streaming, skeleton UI with parallel data streaming
+- [10-error-handling.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/10-error-handling.js) — `error.js`, `global-error.js` & `not-found.js`, errors in Server Actions & Route Handlers
+- [11-route-handlers.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/11-route-handlers.js) — App Router Route Handlers (`GET`, `POST`, `PUT`, `DELETE`), full CRUD REST API
+- [12-server-actions.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/12-server-actions.js) — Server Actions & forms, validation with `useActionState` and `useFormStatus`
+- [13-middleware-and-proxy.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/13-middleware-and-proxy.js) — Middleware (`proxy.js`), auth redirects & role-based route protection
+- [14-authentication.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/14-authentication.js) — Sessions vs JWT & Auth.js basics, Data Access Layer auth checks
+- [15-image-font-script.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/15-image-font-script.js) — `next/image` optimization, `next/font` and `next/script`
+- [16-metadata-and-seo.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/16-metadata-and-seo.js) — Metadata API, `generateMetadata` & Open Graph, `sitemap`, `robots` & JSON-LD
+- [17-styling.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/17-styling.js) — CSS Modules, Tailwind & global CSS, CSS-in-JS issues with Server Components
+- [18-environment-and-config.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/18-environment-and-config.js) — `NEXT_PUBLIC_` vs server-only env vars, `next.config.js` redirects, rewrites & headers
+- [19-advanced-routing.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/19-advanced-routing.js) — `generateStaticParams` for dynamic routes, parallel & intercepting routes (modals)
+- [20-state-management.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/20-state-management.js) — Context/Redux/Zustand provider pattern, URL state via `searchParams` & `useSearchParams`
+- [21-performance.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/21-performance.js) — `next/dynamic`, lazy loading & bundle reduction, Core Web Vitals (`LCP`, `CLS`, `INP`)
+- [22-database-integration.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/22-database-integration.js) — DB connections & hot-reload caching, Prisma/Mongoose in Server Components & Actions
+- [23-runtime-and-deployment.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/23-runtime-and-deployment.js) — Edge vs Node.js runtime, Vercel vs self-hosting, standalone output & Docker
+- [24-testing-and-security.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/24-testing-and-security.js) — Testing (Jest/Vitest & Playwright), Server Action security, XSS, secrets & headers
+- [25-modern-nextjs.js](../nextjs-fundamentals/INTERVIEW-PREPARATION/25-modern-nextjs.js) — Hydration mismatch errors & fixes, Turbopack, PPR / Cache Components & React 19 support
