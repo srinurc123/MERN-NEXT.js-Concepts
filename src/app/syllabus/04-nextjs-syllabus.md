@@ -1,6 +1,8 @@
 # 04 — Next.js App Router (v16) Syllabus ([src/app/nextjs-fundamentals/](../nextjs-fundamentals/))
 
-- **Root Documentation**: [README.md](../nextjs-fundamentals/README.md) | [PROGRESS-CHECKLIST.md](../nextjs-fundamentals/PROGRESS-CHECKLIST.md)
+- **Root Documentation**:
+  - [README.md](../nextjs-fundamentals/README.md)
+  - [PROGRESS-CHECKLIST.md](../nextjs-fundamentals/PROGRESS-CHECKLIST.md)
 - **Totals**: 13 Concept Modules (**49** `.js` concept files) + **25** Interview Preparation files (**50** questions; **76** files total).
 
 ---

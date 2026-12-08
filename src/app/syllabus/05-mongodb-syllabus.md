@@ -1,6 +1,8 @@
 # 05 — MongoDB Syllabus ([src/app/mongodb-fundamentals/](../mongodb-fundamentals/))
 
-- **Root Documentation**: [README.md](../mongodb-fundamentals/README.md) | [PROGRESS-CHECKLIST.md](../mongodb-fundamentals/PROGRESS-CHECKLIST.md)
+- **Root Documentation**:
+  - [README.md](../mongodb-fundamentals/README.md)
+  - [PROGRESS-CHECKLIST.md](../mongodb-fundamentals/PROGRESS-CHECKLIST.md)
 - **Totals**: 12 Concept Modules (**51** `.js` concept files) + **25** Interview Preparation files (**50** questions; **78** files total).
 
 ---

@@ -1,6 +1,8 @@
 # 02 — Node.js Syllabus ([src/app/nodejs-fundamentals/](../nodejs-fundamentals/))
 
-- **Root Documentation**: [README.md](../nodejs-fundamentals/README.md) | [PROGRESS-CHECKLIST.md](../nodejs-fundamentals/PROGRESS-CHECKLIST.md)
+- **Root Documentation**:
+  - [README.md](../nodejs-fundamentals/README.md)
+  - [PROGRESS-CHECKLIST.md](../nodejs-fundamentals/PROGRESS-CHECKLIST.md)
 - **Totals**: 14 Concept Modules (**75** concept `.js` files) + **25** Interview Preparation files (**50** questions; **102** files total).
 
 ---

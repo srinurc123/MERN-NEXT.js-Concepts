@@ -1,6 +1,8 @@
 # 03 — React.js Syllabus ([src/app/react-fundamentals/](../react-fundamentals/))
 
-- **Root Documentation**: [README.md](../react-fundamentals/README.md) | [PROGRESS-CHECKLIST.md](../react-fundamentals/PROGRESS-CHECKLIST.md)
+- **Root Documentation**:
+  - [README.md](../react-fundamentals/README.md)
+  - [PROGRESS-CHECKLIST.md](../react-fundamentals/PROGRESS-CHECKLIST.md)
 - **Totals**: 8 Concept Modules (**43** `.jsx` concept files) + **25** Interview Preparation files (**50** questions; **70** files total).
 
 ---
