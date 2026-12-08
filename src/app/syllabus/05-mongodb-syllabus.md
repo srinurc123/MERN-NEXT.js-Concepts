@@ -20,10 +20,17 @@
 - [inserting-and-viewing-documents-intro.js](../mongodb-fundamentals/02-database-and-collections/inserting-and-viewing-documents-intro.js) — First inserts & pretty inspection
 
 ### [03-crud-operations/](../mongodb-fundamentals/03-crud-operations/) (11 files)
-- [insertOne.js](../mongodb-fundamentals/03-crud-operations/insertOne.js), [insertMany.js](../mongodb-fundamentals/03-crud-operations/insertMany.js) (`ordered` inserts)
-- [find.js](../mongodb-fundamentals/03-crud-operations/find.js) (cursors & `.toArray()`), [findOne.js](../mongodb-fundamentals/03-crud-operations/findOne.js)
-- [updateOne.js](../mongodb-fundamentals/03-crud-operations/updateOne.js) (`matchedCount` vs `modifiedCount`), [updateMany.js](../mongodb-fundamentals/03-crud-operations/updateMany.js), [replaceOne.js](../mongodb-fundamentals/03-crud-operations/replaceOne.js)
-- [deleteOne-and-deleteMany.js](../mongodb-fundamentals/03-crud-operations/deleteOne-and-deleteMany.js), [upsert-basics.js](../mongodb-fundamentals/03-crud-operations/upsert-basics.js) (`$setOnInsert`), [countDocuments-and-distinct.js](../mongodb-fundamentals/03-crud-operations/countDocuments-and-distinct.js), [findOneAndUpdate-and-bulkWrite.js](../mongodb-fundamentals/03-crud-operations/findOneAndUpdate-and-bulkWrite.js)
+- [insertOne.js](../mongodb-fundamentals/03-crud-operations/insertOne.js)
+- [insertMany.js](../mongodb-fundamentals/03-crud-operations/insertMany.js) (`ordered` inserts)
+- [find.js](../mongodb-fundamentals/03-crud-operations/find.js) (cursors & `.toArray()`)
+- [findOne.js](../mongodb-fundamentals/03-crud-operations/findOne.js)
+- [updateOne.js](../mongodb-fundamentals/03-crud-operations/updateOne.js) (`matchedCount` vs `modifiedCount`)
+- [updateMany.js](../mongodb-fundamentals/03-crud-operations/updateMany.js)
+- [replaceOne.js](../mongodb-fundamentals/03-crud-operations/replaceOne.js)
+- [deleteOne-and-deleteMany.js](../mongodb-fundamentals/03-crud-operations/deleteOne-and-deleteMany.js)
+- [upsert-basics.js](../mongodb-fundamentals/03-crud-operations/upsert-basics.js) (`$setOnInsert`)
+- [countDocuments-and-distinct.js](../mongodb-fundamentals/03-crud-operations/countDocuments-and-distinct.js)
+- [findOneAndUpdate-and-bulkWrite.js](../mongodb-fundamentals/03-crud-operations/findOneAndUpdate-and-bulkWrite.js)
 
 ### [04-query-operators/](../mongodb-fundamentals/04-query-operators/) (4 files)
 - [comparison-operators.js](../mongodb-fundamentals/04-query-operators/comparison-operators.js) — `$eq`, `$ne`, `$gt`, `$gte`, `$lt`, `$lte`, `$in`, `$nin`
