@@ -1,7 +1,7 @@
 # 05 — MongoDB Syllabus ([src/app/mongodb-fundamentals/](../mongodb-fundamentals/))
 
 - **Root Documentation**: [README.md](../mongodb-fundamentals/README.md) | [PROGRESS-CHECKLIST.md](../mongodb-fundamentals/PROGRESS-CHECKLIST.md)
-- **Totals**: 12 Concept Modules (**51** `.js` concept files) + **10** Interview Preparation files (**96** interview items; **63** files total).
+- **Totals**: 12 Concept Modules (**51** `.js` concept files) + **25** Interview Preparation files (**50** questions; **78** files total).
 
 ---
 
@@ -77,14 +77,29 @@
 
 ---
 
-## Interview Preparation ([INTERVIEW-PREPARATION/](../mongodb-fundamentals/INTERVIEW-PREPARATION/), 10 files, 96 items)
-- [01-mongodb-fundamentals-questions.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/01-mongodb-fundamentals-questions.js) (10)
-- [02-crud-and-operators-questions.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/02-crud-and-operators-questions.js) (13)
-- [03-data-modeling-questions.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/03-data-modeling-questions.js) (8)
-- [04-aggregation-questions.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/04-aggregation-questions.js) (10)
-- [05-indexing-and-performance-questions.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/05-indexing-and-performance-questions.js) (9)
-- [06-validation-transactions-and-driver-questions.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/06-validation-transactions-and-driver-questions.js) (9)
-- [07-difference-questions.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/07-difference-questions.js) (15 pairs)
-- [08-query-debugging-questions.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/08-query-debugging-questions.js) (8 debugging cases)
-- [09-coding-and-query-problems.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/09-coding-and-query-problems.js) (8 problem categories)
-- [10-real-world-scenarios.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/10-real-world-scenarios.js) (6 architecture scenarios)
+## Interview Preparation ([INTERVIEW-PREPARATION/](../mongodb-fundamentals/INTERVIEW-PREPARATION/), 25 files, 50 questions)
+- [01-mongodb-basics.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/01-mongodb-basics.js) — Documents, collections, BSON & SQL vs NoSQL, choosing MongoDB vs relational DBs
+- [02-create-and-read.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/02-create-and-read.js) — `insertOne`/`insertMany`, `find`, `findOne`, projection, `sort`, `limit` & `skip`
+- [03-update-and-delete.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/03-update-and-delete.js) — `updateOne`/`updateMany`/`replaceOne`/`upsert`/`findOneAndUpdate`, deletes & soft delete
+- [04-query-operators.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/04-query-operators.js) — Comparison & logical operators (`$gt`, `$in`, `$and`, `$or`), element/evaluation (`$exists`, `$type`, `$regex`, `$expr`)
+- [05-update-operators.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/05-update-operators.js) — `$set`, `$unset`, `$inc`, `$rename`, `$min`, `$max`, array updates (`$push`, `$pull`, `$addToSet`, `$pop`, `$`)
+- [06-arrays-and-embedded-docs.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/06-arrays-and-embedded-docs.js) — Querying arrays (`$all`, `$elemMatch`, `$size`), querying embedded docs with dot notation
+- [07-indexes-basics.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/07-indexes-basics.js) — Index internals & types, compound indexes & the ESR rule
+- [08-explain-and-performance.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/08-explain-and-performance.js) — `explain()` (`COLLSCAN` vs `IXSCAN`), query optimization, covered queries & slow query profiler
+- [09-aggregation-basics.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/09-aggregation-basics.js) — Aggregation pipeline (`$match`, `$group`, `$project`, `$sort`), sales per category & top N customers
+- [10-aggregation-advanced.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/10-aggregation-advanced.js) — `$lookup` joins & `$unwind`, `$facet`, `$bucket`, `$addFields` & `$count`
+- [11-schema-design-basics.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/11-schema-design-basics.js) — Embedding vs referencing, modeling 1:1, 1:Many & Many:Many relationships
+- [12-schema-patterns.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/12-schema-patterns.js) — Bucket, subset, computed & extended reference patterns, e-commerce/blog/chat schemas
+- [13-data-validation.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/13-data-validation.js) — JSON Schema validation in MongoDB, Mongoose validation (`required`, `unique`, `enum`, custom)
+- [14-mongoose-basics.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/14-mongoose-basics.js) — Mongoose schemas, models & connections, CRUD with `async/await` & error handling
+- [15-mongoose-advanced.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/15-mongoose-advanced.js) — `populate`, virtuals, instance methods & statics, pre/post middleware, `lean()` & timestamps
+- [16-transactions.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/16-transactions.js) — ACID & multi-document transactions, money transfer transaction in Node.js
+- [17-replication.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/17-replication.js) — Replica sets (primary, secondary, elections), read preference, write concern & read concern
+- [18-sharding.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/18-sharding.js) — Sharding & choosing a shard key, hashed vs ranged sharding, chunks, balancer & jumbo chunks
+- [19-pagination-and-search.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/19-pagination-and-search.js) — `skip`/`limit` vs cursor pagination, text search & Atlas Search basics
+- [20-duplicates-and-uniqueness.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/20-duplicates-and-uniqueness.js) — Unique indexes & `E11000` errors, finding & deduplicating duplicate records
+- [21-security.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/21-security.js) — AuthN/AuthZ & RBAC, NoSQL injection prevention, network access & encryption
+- [22-backup-and-streams.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/22-backup-and-streams.js) — `mongodump`/`mongorestore` & snapshots, Change Streams & real-time updates
+- [23-nodejs-integration.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/23-nodejs-integration.js) — Connection pooling & env vars in Node/Express, full Express + Mongoose CRUD REST API
+- [24-special-features.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/24-special-features.js) — TTL indexes, capped collections & GridFS, `ObjectId` structure & `_id` generation
+- [25-interview-scenarios.js](../mongodb-fundamentals/INTERVIEW-PREPARATION/25-interview-scenarios.js) — Classic query challenges (2nd highest salary, conditional group, no orders), slow query diagnosis via `explain()`
