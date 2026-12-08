@@ -1,7 +1,7 @@
 # 01 — JavaScript Syllabus ([src/app/javascript-fundamentals/](../javascript-fundamentals/))
 
 - **Root Documentation**: [README.md](../javascript-fundamentals/README.md)
-- **Totals**: 17 Concept Modules (**125** concept `.js` files) + **19** Interview Preparation files (**145** files total).
+- **Totals**: 17 Concept Modules (**125** concept `.js` files) + **25** Interview Preparation files (**50** questions; **151** files total).
 
 ---
 
@@ -94,23 +94,29 @@
 
 ---
 
-## Interview Preparation ([INTERVIEW-PREPARATION/](../javascript-fundamentals/INTERVIEW-PREPARATION/), 19 files)
-- [01-javascript-fundamentals-questions.js](../javascript-fundamentals/INTERVIEW-PREPARATION/01-javascript-fundamentals-questions.js)
-- [02-variables-and-data-types-questions.js](../javascript-fundamentals/INTERVIEW-PREPARATION/02-variables-and-data-types-questions.js)
-- [03-functions-questions.js](../javascript-fundamentals/INTERVIEW-PREPARATION/03-functions-questions.js)
-- [04-arrays-questions.js](../javascript-fundamentals/INTERVIEW-PREPARATION/04-arrays-questions.js)
-- [05-strings-questions.js](../javascript-fundamentals/INTERVIEW-PREPARATION/05-strings-questions.js)
-- [06-objects-questions.js](../javascript-fundamentals/INTERVIEW-PREPARATION/06-objects-questions.js)
-- [07-scope-and-hoisting-questions.js](../javascript-fundamentals/INTERVIEW-PREPARATION/07-scope-and-hoisting-questions.js)
-- [08-closures-questions.js](../javascript-fundamentals/INTERVIEW-PREPARATION/08-closures-questions.js)
-- [09-this-keyword-questions.js](../javascript-fundamentals/INTERVIEW-PREPARATION/09-this-keyword-questions.js)
-- [10-prototypes-and-classes-questions.js](../javascript-fundamentals/INTERVIEW-PREPARATION/10-prototypes-and-classes-questions.js)
-- [11-asynchronous-javascript-questions.js](../javascript-fundamentals/INTERVIEW-PREPARATION/11-asynchronous-javascript-questions.js)
-- [12-event-loop-questions.js](../javascript-fundamentals/INTERVIEW-PREPARATION/12-event-loop-questions.js)
-- [13-dom-and-browser-questions.js](../javascript-fundamentals/INTERVIEW-PREPARATION/13-dom-and-browser-questions.js)
-- [14-es6-plus-questions.js](../javascript-fundamentals/INTERVIEW-PREPARATION/14-es6-plus-questions.js)
-- [15-error-handling-and-modules-questions.js](../javascript-fundamentals/INTERVIEW-PREPARATION/15-error-handling-and-modules-questions.js)
-- [16-output-based-questions.js](../javascript-fundamentals/INTERVIEW-PREPARATION/16-output-based-questions.js)
-- [17-coding-problems-arrays-strings.js](../javascript-fundamentals/INTERVIEW-PREPARATION/17-coding-problems-arrays-strings.js)
-- [18-coding-problems-practical-polyfills.js](../javascript-fundamentals/INTERVIEW-PREPARATION/18-coding-problems-practical-polyfills.js)
-- [19-real-world-scenarios.js](../javascript-fundamentals/INTERVIEW-PREPARATION/19-real-world-scenarios.js)
+## Interview Preparation ([INTERVIEW-PREPARATION/](../javascript-fundamentals/INTERVIEW-PREPARATION/), 25 files, 50 questions)
+- [01-arrays-basics.js](../javascript-fundamentals/INTERVIEW-PREPARATION/01-arrays-basics.js) — Largest & second largest number, reverse array in place
+- [02-arrays-duplicates.js](../javascript-fundamentals/INTERVIEW-PREPARATION/02-arrays-duplicates.js) — Remove duplicates, find duplicate elements
+- [03-arrays-missing-and-pairs.js](../javascript-fundamentals/INTERVIEW-PREPARATION/03-arrays-missing-and-pairs.js) — Missing number (1 to n), Two Sum
+- [04-arrays-manipulation.js](../javascript-fundamentals/INTERVIEW-PREPARATION/04-arrays-manipulation.js) — Move zeros to end, rotate array by k positions
+- [05-arrays-advanced.js](../javascript-fundamentals/INTERVIEW-PREPARATION/05-arrays-advanced.js) — Merge two sorted arrays, maximum subarray sum (Kadane)
+- [06-strings-basics.js](../javascript-fundamentals/INTERVIEW-PREPARATION/06-strings-basics.js) — Reverse string, palindrome check
+- [07-strings-counting.js](../javascript-fundamentals/INTERVIEW-PREPARATION/07-strings-counting.js) — Count vowels & consonants, most frequent character
+- [08-strings-anagrams.js](../javascript-fundamentals/INTERVIEW-PREPARATION/08-strings-anagrams.js) — Valid anagram, group anagrams
+- [09-strings-characters.js](../javascript-fundamentals/INTERVIEW-PREPARATION/09-strings-characters.js) — First non-repeating character, longest substring without repeating characters
+- [10-strings-transform.js](../javascript-fundamentals/INTERVIEW-PREPARATION/10-strings-transform.js) — Reverse words in a sentence, capitalize first letter of each word
+- [11-strings-compression-and-brackets.js](../javascript-fundamentals/INTERVIEW-PREPARATION/11-strings-compression-and-brackets.js) — String compression, valid parentheses
+- [12-numbers-basics.js](../javascript-fundamentals/INTERVIEW-PREPARATION/12-numbers-basics.js) — FizzBuzz, sum of digits & reverse number
+- [13-numbers-primes.js](../javascript-fundamentals/INTERVIEW-PREPARATION/13-numbers-primes.js) — Prime check, Sieve of Eratosthenes
+- [14-numbers-sequences.js](../javascript-fundamentals/INTERVIEW-PREPARATION/14-numbers-sequences.js) — Fibonacci (loop, recursion, memoized), factorial (loop & recursion)
+- [15-numbers-math.js](../javascript-fundamentals/INTERVIEW-PREPARATION/15-numbers-math.js) — GCD & LCM, palindrome & Armstrong number
+- [16-objects-basics.js](../javascript-fundamentals/INTERVIEW-PREPARATION/16-objects-basics.js) — Frequency counter (object/Map), sort array of objects
+- [17-objects-advanced.js](../javascript-fundamentals/INTERVIEW-PREPARATION/17-objects-advanced.js) — Deep clone, deep equality check
+- [18-flatten.js](../javascript-fundamentals/INTERVIEW-PREPARATION/18-flatten.js) — Flatten nested array, flatten nested object
+- [19-array-utilities.js](../javascript-fundamentals/INTERVIEW-PREPARATION/19-array-utilities.js) — Chunk array, intersection of two arrays
+- [20-polyfills-array-methods.js](../javascript-fundamentals/INTERVIEW-PREPARATION/20-polyfills-array-methods.js) — Polyfills for `map()`, `filter()`, and `reduce()`
+- [21-polyfills-function-and-promise.js](../javascript-fundamentals/INTERVIEW-PREPARATION/21-polyfills-function-and-promise.js) — Polyfills for `bind()`, `call()`, `apply()`, and `Promise.all()`
+- [22-functions-debounce-throttle.js](../javascript-fundamentals/INTERVIEW-PREPARATION/22-functions-debounce-throttle.js) — Debounce and Throttle
+- [23-functions-currying-memoization.js](../javascript-fundamentals/INTERVIEW-PREPARATION/23-functions-currying-memoization.js) — Currying and Memoization
+- [24-closures-and-async.js](../javascript-fundamentals/INTERVIEW-PREPARATION/24-closures-and-async.js) — Closure-based counter / private variables, Event loop output order
+- [25-searching-and-sorting.js](../javascript-fundamentals/INTERVIEW-PREPARATION/25-searching-and-sorting.js) — Binary search, Merge sort
