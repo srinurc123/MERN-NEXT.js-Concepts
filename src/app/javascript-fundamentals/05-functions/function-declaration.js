@@ -267,6 +267,7 @@ Prefer Function Expressions or Arrow Functions instead when:
 - Fully hoisted (name + body) to the top of its enclosing function or module/global scope.
 - Can be called BEFORE the line where it is written in the same scope.
 - Always has a function name (great for readable stack traces and top-down code).
+- Supports default parameters directly: `function greet(name = "Guest") { ... }`.
 - Avoid placing Function Declarations inside `if` / `for` blocks (use `const` + function expression instead).
 */
 
