@@ -1,8 +1,8 @@
 # Master Interview Prep Progress Tracker
 
-Track your completion across all **64 concept modules** and **66 interview files** across JavaScript, Node.js, React, Next.js, and MongoDB.
+Track your completion across all **64 concept modules** and **86 interview files** across JavaScript, Node.js, React, Next.js, and MongoDB.
 
-## 1. JavaScript ([../javascript-fundamentals/](../javascript-fundamentals/)) — 17 Modules + 19 Interview Files
+## 1. JavaScript ([../javascript-fundamentals/](../javascript-fundamentals/)) — 17 Modules + 25 Interview Files
 - [ ] [01-basics/](../javascript-fundamentals/01-basics/) (4)
 - [ ] [02-variables-and-data-types/](../javascript-fundamentals/02-variables-and-data-types/) (7)
 - [ ] [03-operators/](../javascript-fundamentals/03-operators/) (4)
@@ -20,7 +20,7 @@ Track your completion across all **64 concept modules** and **66 interview files
 - [ ] [15-error-handling/](../javascript-fundamentals/15-error-handling/) (3)
 - [ ] [16-modules-and-environment/](../javascript-fundamentals/16-modules-and-environment/) (5)
 - [ ] [17-practical-javascript/](../javascript-fundamentals/17-practical-javascript/) (8)
-- [ ] [INTERVIEW-PREPARATION/](../javascript-fundamentals/INTERVIEW-PREPARATION/) (19 files)
+- [ ] [INTERVIEW-PREPARATION/](../javascript-fundamentals/INTERVIEW-PREPARATION/) (25 files, 50 questions)
 
 ## 2. Node.js ([../nodejs-fundamentals/](../nodejs-fundamentals/)) — 14 Modules + 16 Interview Files
 - [ ] [01-fundamentals/](../nodejs-fundamentals/01-fundamentals/) (10)
@@ -39,7 +39,7 @@ Track your completion across all **64 concept modules** and **66 interview files
 - [ ] [14-practical-examples/](../nodejs-fundamentals/14-practical-examples/) (4)
 - [ ] [INTERVIEW-PREPARATION/](../nodejs-fundamentals/INTERVIEW-PREPARATION/) (16 files)
 
-## 3. React ([../react-fundamentals/](../react-fundamentals/)) — 8 Modules + 11 Interview Files
+## 3. React ([../react-fundamentals/](../react-fundamentals/)) — 8 Modules + 25 Interview Files
 - [ ] [01-react-basics/](../react-fundamentals/01-react-basics/) (5)
 - [ ] [02-props-and-rendering/](../react-fundamentals/02-props-and-rendering/) (5)
 - [ ] [03-hooks-core/](../react-fundamentals/03-hooks-core/) (6)
@@ -48,7 +48,7 @@ Track your completion across all **64 concept modules** and **66 interview files
 - [ ] [06-performance-essentials/](../react-fundamentals/06-performance-essentials/) (4)
 - [ ] [07-custom-hooks-and-patterns/](../react-fundamentals/07-custom-hooks-and-patterns/) (7)
 - [ ] [08-routing-and-real-world-react/](../react-fundamentals/08-routing-and-real-world-react/) (6)
-- [ ] [INTERVIEW-PREPARATION/](../react-fundamentals/INTERVIEW-PREPARATION/) (11 files)
+- [ ] [INTERVIEW-PREPARATION/](../react-fundamentals/INTERVIEW-PREPARATION/) (25 files, 50 questions)
 
 ## 4. Next.js ([../nextjs-fundamentals/](../nextjs-fundamentals/)) — 13 Modules + 10 Interview Files
 - [ ] [01-fundamentals/](../nextjs-fundamentals/01-fundamentals/) (6)

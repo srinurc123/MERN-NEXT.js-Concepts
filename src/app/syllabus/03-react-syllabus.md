@@ -1,7 +1,7 @@
 # 03 — React.js Syllabus ([src/app/react-fundamentals/](../react-fundamentals/))
 
 - **Root Documentation**: [README.md](../react-fundamentals/README.md) | [PROGRESS-CHECKLIST.md](../react-fundamentals/PROGRESS-CHECKLIST.md)
-- **Totals**: 8 Concept Modules (**43** `.jsx` concept files) + **11** Interview Preparation files (**61** interview items; **56** files total).
+- **Totals**: 8 Concept Modules (**43** `.jsx` concept files) + **25** Interview Preparation files (**50** questions; **70** files total).
 
 ---
 
@@ -68,15 +68,29 @@
 
 ---
 
-## Interview Preparation ([INTERVIEW-PREPARATION/](../react-fundamentals/INTERVIEW-PREPARATION/), 11 files, 61 items)
-- [01-react-basics-and-jsx-questions.js](../react-fundamentals/INTERVIEW-PREPARATION/01-react-basics-and-jsx-questions.js) (6)
-- [02-props-state-and-rendering-questions.js](../react-fundamentals/INTERVIEW-PREPARATION/02-props-state-and-rendering-questions.js) (5)
-- [03-hooks-useState-useEffect-questions.js](../react-fundamentals/INTERVIEW-PREPARATION/03-hooks-useState-useEffect-questions.js) (5)
-- [04-hooks-useRef-useContext-useReducer-questions.js](../react-fundamentals/INTERVIEW-PREPARATION/04-hooks-useRef-useContext-useReducer-questions.js) (3)
-- [05-performance-memo-useMemo-useCallback-questions.js](../react-fundamentals/INTERVIEW-PREPARATION/05-performance-memo-useMemo-useCallback-questions.js) (4)
-- [06-forms-events-and-data-fetching-questions.js](../react-fundamentals/INTERVIEW-PREPARATION/06-forms-events-and-data-fetching-questions.js) (4)
-- [07-custom-hooks-and-architecture-questions.js](../react-fundamentals/INTERVIEW-PREPARATION/07-custom-hooks-and-architecture-questions.js) (4)
-- [08-output-and-bug-finding-questions.jsx](../react-fundamentals/INTERVIEW-PREPARATION/08-output-and-bug-finding-questions.jsx) (7 bugs)
-- [09-react-machine-coding-challenges.jsx](../react-fundamentals/INTERVIEW-PREPARATION/09-react-machine-coding-challenges.jsx) (10 live coding apps)
-- [10-real-world-react-scenarios.js](../react-fundamentals/INTERVIEW-PREPARATION/10-real-world-react-scenarios.js) (5)
-- [11-redux-router-portals-and-api-questions.js](../react-fundamentals/INTERVIEW-PREPARATION/11-redux-router-portals-and-api-questions.js) (7)
+## Interview Preparation ([INTERVIEW-PREPARATION/](../react-fundamentals/INTERVIEW-PREPARATION/), 25 files, 50 questions)
+- [01-react-basics.jsx](../react-fundamentals/INTERVIEW-PREPARATION/01-react-basics.jsx) — Virtual DOM & reconciliation, JSX vs HTML
+- [02-components-and-props.jsx](../react-fundamentals/INTERVIEW-PREPARATION/02-components-and-props.jsx) — Functional vs class components, Props vs state & props drilling
+- [03-usestate.jsx](../react-fundamentals/INTERVIEW-PREPARATION/03-usestate.jsx) — `useState` batching & functional updates, Counter component
+- [04-useeffect-basics.jsx](../react-fundamentals/INTERVIEW-PREPARATION/04-useeffect-basics.jsx) — `useEffect`, deps & cleanup, API fetch with loading & error states
+- [05-useeffect-advanced.jsx](../react-fundamentals/INTERVIEW-PREPARATION/05-useeffect-advanced.jsx) — Stale closures & infinite loops, Stopwatch component
+- [06-lists-and-keys.jsx](../react-fundamentals/INTERVIEW-PREPARATION/06-lists-and-keys.jsx) — Rendering lists & keys, Todo list component
+- [07-forms.jsx](../react-fundamentals/INTERVIEW-PREPARATION/07-forms.jsx) — Controlled vs uncontrolled components, Validated signup form
+- [08-events-and-conditional-rendering.jsx](../react-fundamentals/INTERVIEW-PREPARATION/08-events-and-conditional-rendering.jsx) — Conditional rendering, Synthetic events & lifting state up
+- [09-useref-usememo-usecallback.jsx](../react-fundamentals/INTERVIEW-PREPARATION/09-useref-usememo-usecallback.jsx) — `useRef`, `useMemo` vs `useCallback`
+- [10-performance-and-lazy-loading.jsx](../react-fundamentals/INTERVIEW-PREPARATION/10-performance-and-lazy-loading.jsx) — `React.memo`, Code splitting with `React.lazy` & `Suspense`
+- [11-context-api.jsx](../react-fundamentals/INTERVIEW-PREPARATION/11-context-api.jsx) — Context API & `useContext`, Dark/light theme toggle
+- [12-usereducer.jsx](../react-fundamentals/INTERVIEW-PREPARATION/12-usereducer.jsx) — `useReducer` vs `useState`, Shopping cart with `useReducer`
+- [13-custom-hooks-intro.jsx](../react-fundamentals/INTERVIEW-PREPARATION/13-custom-hooks-intro.jsx) — Custom hooks & rules of hooks, `useFetch` hook
+- [14-custom-hooks-utilities.jsx](../react-fundamentals/INTERVIEW-PREPARATION/14-custom-hooks-utilities.jsx) — `useDebounce` hook, `useLocalStorage` hook
+- [15-search-and-pagination.jsx](../react-fundamentals/INTERVIEW-PREPARATION/15-search-and-pagination.jsx) — Debounced search filter, Pagination component
+- [16-accordion-and-tabs.jsx](../react-fundamentals/INTERVIEW-PREPARATION/16-accordion-and-tabs.jsx) — Accordion component, Tabs component
+- [17-modal-and-rating.jsx](../react-fundamentals/INTERVIEW-PREPARATION/17-modal-and-rating.jsx) — Modal using portals, Star Rating component
+- [18-dropdown-and-otp.jsx](../react-fundamentals/INTERVIEW-PREPARATION/18-dropdown-and-otp.jsx) — Outside-click Dropdown, Auto-focus OTP input
+- [19-infinite-scroll-and-stepper.jsx](../react-fundamentals/INTERVIEW-PREPARATION/19-infinite-scroll-and-stepper.jsx) — Infinite scroll (`IntersectionObserver`), Multi-step stepper with progress bar
+- [20-react-patterns.jsx](../react-fundamentals/INTERVIEW-PREPARATION/20-react-patterns.jsx) — Class lifecycles vs hooks, HOC vs Render Props vs Custom Hooks
+- [21-routing.jsx](../react-fundamentals/INTERVIEW-PREPARATION/21-routing.jsx) — React Router basics, Protected/private route
+- [22-state-management.jsx](../react-fundamentals/INTERVIEW-PREPARATION/22-state-management.jsx) — Redux Toolkit basics, Context vs Redux vs Zustand
+- [23-error-boundaries-and-layout-effect.jsx](../react-fundamentals/INTERVIEW-PREPARATION/23-error-boundaries-and-layout-effect.jsx) — Error Boundaries, `useEffect` vs `useLayoutEffect`
+- [24-optimization-and-rerenders.jsx](../react-fundamentals/INTERVIEW-PREPARATION/24-optimization-and-rerenders.jsx) — Re-render triggers & debugging, Optimizing slow React apps
+- [25-modern-react-and-rendering.jsx](../react-fundamentals/INTERVIEW-PREPARATION/25-modern-react-and-rendering.jsx) — React 18/19 concurrent features, CSR vs SSR vs SSG & RSCs
