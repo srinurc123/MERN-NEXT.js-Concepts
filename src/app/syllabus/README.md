@@ -15,7 +15,7 @@ A unified master syllabus indexing every topic, concept file, and interview prep
 | 5 | **MongoDB** ([../mongodb-fundamentals/](../mongodb-fundamentals/)) | 12 | 51 | 25 | 78 | [05-mongodb-syllabus.md](./05-mongodb-syllabus.md) |
 | | **Total** | **64** | **343** | **125** | **477** | [MASTER-PROGRESS-TRACKER.md](./MASTER-PROGRESS-TRACKER.md) |
 
-*(Count includes each library's `README.md` and `PROGRESS-CHECKLIST.md`.)*
+*(Count includes each library's root `README.md` and `PROGRESS-CHECKLIST.md`, where present.)*
 
 ---
 

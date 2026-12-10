@@ -103,17 +103,32 @@ Every concept file follows a consistent, practical structure:
 - `crud-update-and-delete-in-nodejs.js`
 - `error-handling-and-graceful-close.js`
 
-### `INTERVIEW-PREPARATION/` (10 files)
-- `01-mongodb-fundamentals-questions.js`
-- `02-crud-and-operators-questions.js`
-- `03-data-modeling-questions.js`
-- `04-aggregation-questions.js`
-- `05-indexing-and-performance-questions.js`
-- `06-validation-transactions-and-driver-questions.js`
-- `07-difference-questions.js`
-- `08-query-debugging-questions.js`
-- `09-coding-and-query-problems.js`
-- `10-real-world-scenarios.js`
+### `INTERVIEW-PREPARATION/` (25 files, 50 questions)
+- `01-mongodb-basics.js`
+- `02-create-and-read.js`
+- `03-update-and-delete.js`
+- `04-query-operators.js`
+- `05-update-operators.js`
+- `06-arrays-and-embedded-docs.js`
+- `07-indexes-basics.js`
+- `08-explain-and-performance.js`
+- `09-aggregation-basics.js`
+- `10-aggregation-advanced.js`
+- `11-schema-design-basics.js`
+- `12-schema-patterns.js`
+- `13-data-validation.js`
+- `14-mongoose-basics.js`
+- `15-mongoose-advanced.js`
+- `16-transactions.js`
+- `17-replication.js`
+- `18-sharding.js`
+- `19-pagination-and-search.js`
+- `20-duplicates-and-uniqueness.js`
+- `21-security.js`
+- `22-backup-and-streams.js`
+- `23-nodejs-integration.js`
+- `24-special-features.js`
+- `25-interview-scenarios.js`
 
 ---
 
