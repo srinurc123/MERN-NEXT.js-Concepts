@@ -18,13 +18,13 @@ Follow the folders in order (`01` → `17`), then practice `INTERVIEW-PREPARATIO
 
 | Phase | Folder | Focus |
 | :--- | :--- | :--- |
-| **1. Core Foundations** | [01-basics](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/01-basics) | How JS works, engine & runtime, strict mode |
-| **2. Data & Operators** | [02-variables-and-data-types](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/02-variables-and-data-types), [03-operators](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/03-operators), [04-conditions-and-loops](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/04-conditions-and-loops) | `var`/`let`/`const`, types, coercion, `===` vs `==`, loops |
-| **3. Functions & Data Structures** | [05-functions](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/05-functions), [06-arrays](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/06-arrays), [07-strings](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/07-strings), [08-objects](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/08-objects) | Arrows, callbacks, `map`/`filter`/`reduce`, destructuring, shallow vs deep copy, `?.` & `??` |
-| **4. Under the Hood** | [09-scope-and-hoisting](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/09-scope-and-hoisting), [10-closures](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/10-closures), [11-this-and-oop](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/11-this-and-oop) | Scope chain, TDZ, closures, `this`, `call`/`apply`/`bind`, prototypes, classes |
-| **5. Async JS** | [12-asynchronous-javascript](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/12-asynchronous-javascript) | Promises, `Promise.all`/`allSettled`/`race`/`any`, `async/await`, Event Loop, `fetch`, `AbortController` |
-| **6. Browser, Modern JS & Production** | [13-dom-and-browser](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/13-dom-and-browser), [14-modern-javascript-es6-plus](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/14-modern-javascript-es6-plus), [15-error-handling](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/15-error-handling), [16-modules-and-environment](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/16-modules-and-environment), [17-practical-javascript](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/17-practical-javascript) | DOM events, delegation, storage, `Set`/`Map`, errors, ESM vs CJS, debounce/throttle, security |
-| **7. Interview Prep** | [INTERVIEW-PREPARATION](file:///c:/Users/Bhanu/OneDrive/Desktop/Personal%20Projects/fundamentals/src/app/javascript-fundamentals/INTERVIEW-PREPARATION) | 15 Q&A topic files, output puzzles, 24 coding/polyfill problems, real-world scenarios |
+| **1. Core Foundations** | [01-basics](./01-basics) | How JS works, engine & runtime, strict mode |
+| **2. Data & Operators** | [02-variables-and-data-types](./02-variables-and-data-types), [03-operators](./03-operators), [04-conditions-and-loops](./04-conditions-and-loops) | `var`/`let`/`const`, types, coercion, `===` vs `==`, loops |
+| **3. Functions & Data Structures** | [05-functions](./05-functions), [06-arrays](./06-arrays), [07-strings](./07-strings), [08-objects](./08-objects) | Arrows, callbacks, `map`/`filter`/`reduce`, destructuring, shallow vs deep copy, `?.` & `??` |
+| **4. Under the Hood** | [09-scope-and-hoisting](./09-scope-and-hoisting), [10-closures](./10-closures), [11-this-and-oop](./11-this-and-oop) | Scope chain, TDZ, closures, `this`, `call`/`apply`/`bind`, prototypes, classes |
+| **5. Async JS** | [12-asynchronous-javascript](./12-asynchronous-javascript) | Promises, `Promise.all`/`allSettled`/`race`/`any`, `async/await`, Event Loop, `fetch`, `AbortController` |
+| **6. Browser, Modern JS & Production** | [13-dom-and-browser](./13-dom-and-browser), [14-modern-javascript-es6-plus](./14-modern-javascript-es6-plus), [15-error-handling](./15-error-handling), [16-modules-and-environment](./16-modules-and-environment), [17-practical-javascript](./17-practical-javascript) | DOM events, delegation, storage, `Set`/`Map`, errors, ESM vs CJS, debounce/throttle, security |
+| **7. Interview Prep** | [INTERVIEW-PREPARATION](./INTERVIEW-PREPARATION) | 25 files, 50 coding & concept interview Q&As (arrays, strings, numbers, objects, polyfills, async, searching/sorting) |
 
 ---
 
@@ -49,8 +49,8 @@ Follow the folders in order (`01` → `17`), then practice `INTERVIEW-PREPARATIO
    - Regular vs Arrow functions | `call` vs `apply` vs `bind` | Shallow vs Deep copy
    - `Promise.all` vs `allSettled` vs `race` vs `any` | Microtask vs Macrotask Queue
    - `localStorage` vs `sessionStorage` vs Cookies | Event Bubbling vs Capturing & Delegation
-2. **Speakable Answers:** Use `INTERVIEW-PREPARATION/01`–`15` and practice saying each short interview-ready answer out loud in 30–45 seconds.
-3. **Output & Coding Drills:** Practice `16-output-based-questions.js`, `17-coding-problems-arrays-strings.js`, `18-coding-problems-practical-polyfills.js`, and `19-real-world-scenarios.js` on a blank file without autocomplete.
+2. **Dry-Run & Complexity Analysis:** Use `INTERVIEW-PREPARATION/01`–`15` for core algorithms (arrays, strings, primes, sequences, math) and `16`–`19` for object/utility patterns.
+3. **Polyfills, Functions & Async Drills:** Practice `20-polyfills-array-methods.js`, `21-polyfills-function-and-promise.js`, `22-functions-debounce-throttle.js`, `23-functions-currying-memoization.js`, `24-closures-and-async.js`, and `25-searching-and-sorting.js` from scratch without autocomplete.
 
 ---
 
@@ -216,8 +216,28 @@ Follow the folders in order (`01` → `17`), then practice `INTERVIEW-PREPARATIO
 - [ ] `performance-and-security-basics.js`
 
 ### INTERVIEW-PREPARATION
-- [ ] `01-javascript-fundamentals-questions.js` through `15-error-handling-and-modules-questions.js`
-- [ ] `16-output-based-questions.js`
-- [ ] `17-coding-problems-arrays-strings.js` (Problems 1–14)
-- [ ] `18-coding-problems-practical-polyfills.js` (Problems 13–24)
-- [ ] `19-real-world-scenarios.js`
+- [ ] `01-arrays-basics.js`
+- [ ] `02-arrays-duplicates.js`
+- [ ] `03-arrays-missing-and-pairs.js`
+- [ ] `04-arrays-manipulation.js`
+- [ ] `05-arrays-advanced.js`
+- [ ] `06-strings-basics.js`
+- [ ] `07-strings-counting.js`
+- [ ] `08-strings-anagrams.js`
+- [ ] `09-strings-characters.js`
+- [ ] `10-strings-transform.js`
+- [ ] `11-strings-compression-and-brackets.js`
+- [ ] `12-numbers-basics.js`
+- [ ] `13-numbers-primes.js`
+- [ ] `14-numbers-sequences.js`
+- [ ] `15-numbers-math.js`
+- [ ] `16-objects-basics.js`
+- [ ] `17-objects-advanced.js`
+- [ ] `18-flatten.js`
+- [ ] `19-array-utilities.js`
+- [ ] `20-polyfills-array-methods.js`
+- [ ] `21-polyfills-function-and-promise.js`
+- [ ] `22-functions-debounce-throttle.js`
+- [ ] `23-functions-currying-memoization.js`
+- [ ] `24-closures-and-async.js`
+- [ ] `25-searching-and-sorting.js`
