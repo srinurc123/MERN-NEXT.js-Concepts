@@ -194,4 +194,3 @@
 - [23-functions-currying-memoization.js](../javascript-fundamentals/INTERVIEW-PREPARATION/23-functions-currying-memoization.js) — Currying and Memoization
 - [24-closures-and-async.js](../javascript-fundamentals/INTERVIEW-PREPARATION/24-closures-and-async.js) — Closure-based counter / private variables, Event loop output order
 - [25-searching-and-sorting.js](../javascript-fundamentals/INTERVIEW-PREPARATION/25-searching-and-sorting.js) — Binary search, Merge sort
-
