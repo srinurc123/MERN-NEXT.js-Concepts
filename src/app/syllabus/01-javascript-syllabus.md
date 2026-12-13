@@ -32,6 +32,7 @@
 - [conditional-statements.js](../javascript-fundamentals/04-conditions-and-loops/conditional-statements.js) — `if`/`else`, `switch`
 - [for-loop.js](../javascript-fundamentals/04-conditions-and-loops/for-loop.js) — Standard indexed loops
 - [while-and-do-while.js](../javascript-fundamentals/04-conditions-and-loops/while-and-do-while.js) — Condition-driven loops
+
 - [for-of-loop.js](../javascript-fundamentals/04-conditions-and-loops/for-of-loop.js) — Iterating iterables (arrays, strings, Maps)
 - [for-in-loop.js](../javascript-fundamentals/04-conditions-and-loops/for-in-loop.js) — Iterating object keys & pitfalls
 - [break-and-continue.js](../javascript-fundamentals/04-conditions-and-loops/break-and-continue.js) — Loop flow control
